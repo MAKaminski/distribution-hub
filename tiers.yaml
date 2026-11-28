@@ -1,71 +1,249 @@
-# FIXTURE: these repos are synthetic (see fixtures/README.md). Run `dist repos classify --write` against GitHub to replace them.
 # Public tiers (flagship, lab). Source of truth for the site and the apply plan.
 # Edit a row by hand to overrule it: set decided_by: human and classify will leave it alone.
-fixture: true
 repos:
-  - repo: astro-starter
+  - repo: Ac
+    pinned: false
+    decided_at: 2026-11-28
+    tier: lab
+    reason: No description; shown as an experiment.
+    decided_by: model
+  - repo: alpha-gen
+    pinned: false
+    decided_at: 2026-11-28
+    tier: lab
+    reason: Experiment or utility; fine to show, not work to lead with.
+    decided_by: model
+  - repo: alpha-gen-trading
+    pinned: false
+    decided_at: 2026-11-28
+    tier: lab
+    reason: Experiment or utility; fine to show, not work to lead with.
+    decided_by: model
+  - repo: alpha-kite
+    pinned: false
+    decided_at: 2026-11-28
+    tier: lab
+    reason: Experiment or utility; fine to show, not work to lead with.
+    decided_by: model
+  - repo: alpha-kite-max
+    pinned: true
+    decided_at: 2026-11-28
+    tier: flagship
+    reason: Tested trading system with a deterministic feed-to-fill chain.
+    decided_by: model
+  - repo: AtlasAlgo
+    pinned: false
+    decided_at: 2026-11-28
+    tier: lab
+    reason: Experiment or utility; fine to show, not work to lead with.
+    decided_by: model
+  - repo: buzz
+    pinned: false
+    decided_at: 2026-11-28
     tier: lab
     reason: Fork of someone else's project.
-    pinned: false
     decided_by: rule
-    decided_at: 2026-11-28
-  - repo: credit-agent-evals
-    tier: flagship
-    reason: Fixture row, set by hand to the eval's expected tier.
+  - repo: cadence
     pinned: true
-    decided_by: human
     decided_at: 2026-11-28
-  - repo: dotfiles
-    tier: lab
-    reason: Fixture row, set by hand to the eval's expected tier.
-    pinned: false
-    decided_by: human
-    decided_at: 2026-11-28
-  - repo: gini-tree-viz
-    tier: lab
-    reason: Fixture row, set by hand to the eval's expected tier.
-    pinned: false
-    decided_by: human
-    decided_at: 2026-11-28
-  - repo: ieee-cis-fraud
     tier: flagship
-    reason: Fixture row, set by hand to the eval's expected tier.
-    pinned: true
-    decided_by: human
+    reason: Shipped LLM product with per-user token cost and margin worked out.
+    decided_by: model
+  - repo: data_analysis
+    pinned: false
     decided_at: 2026-11-28
-  - repo: mermaid-cli
+    tier: lab
+    reason: Experiment or utility; fine to show, not work to lead with.
+    decided_by: model
+  - repo: depot-mcp
+    pinned: false
+    decided_at: 2026-11-28
+    tier: lab
+    reason: Experiment or utility; fine to show, not work to lead with.
+    decided_by: model
+  - repo: DesktopLens
+    pinned: false
+    decided_at: 2026-11-28
+    tier: lab
+    reason: Experiment or utility; fine to show, not work to lead with.
+    decided_by: model
+  - repo: DevAtlas
+    pinned: false
+    decided_at: 2026-11-28
+    tier: lab
+    reason: Experiment or utility; fine to show, not work to lead with.
+    decided_by: model
+  - repo: elarater
+    pinned: false
+    decided_at: 2026-11-28
+    tier: lab
+    reason: Experiment or utility; fine to show, not work to lead with.
+    decided_by: model
+  - repo: fintech-pulse
+    pinned: false
+    decided_at: 2026-11-28
+    tier: lab
+    reason: Experiment or utility; fine to show, not work to lead with.
+    decided_by: model
+  - repo: genome-of-games
+    pinned: false
+    decided_at: 2026-11-28
+    tier: lab
+    reason: Experiment or utility; fine to show, not work to lead with.
+    decided_by: model
+  - repo: goodwill-mcp
+    pinned: false
+    decided_at: 2026-11-28
+    tier: lab
+    reason: Experiment or utility; fine to show, not work to lead with.
+    decided_by: model
+  - repo: harness-engineering-alpha-kite
+    pinned: false
+    decided_at: 2026-11-28
+    tier: lab
+    reason: Experiment or utility; fine to show, not work to lead with.
+    decided_by: model
+  - repo: IconGenerator
+    pinned: false
+    decided_at: 2026-11-28
+    tier: lab
+    reason: Experiment or utility; fine to show, not work to lead with.
+    decided_by: model
+  - repo: idealista-android-challenge
+    pinned: false
+    decided_at: 2026-11-28
     tier: lab
     reason: Fork of someone else's project.
-    pinned: false
     decided_by: rule
-    decided_at: 2026-11-28
-  - repo: ollama-bench
-    tier: lab
-    reason: Fixture row, set by hand to the eval's expected tier.
+  - repo: k-alpha
     pinned: false
-    decided_by: human
     decided_at: 2026-11-28
-  - repo: paper-lineage
-    tier: flagship
-    reason: Fixture row, set by hand to the eval's expected tier.
+    tier: lab
+    reason: Experiment or utility; fine to show, not work to lead with.
+    decided_by: model
+  - repo: kaminski-portfolio
+    pinned: false
+    decided_at: 2026-11-28
+    tier: lab
+    reason: Experiment or utility; fine to show, not work to lead with.
+    decided_by: model
+  - repo: Kdb
+    pinned: false
+    decided_at: 2026-11-28
+    tier: lab
+    reason: No description; shown as an experiment.
+    decided_by: model
+  - repo: kite-trade
+    pinned: false
+    decided_at: 2026-11-28
+    tier: lab
+    reason: Experiment or utility; fine to show, not work to lead with.
+    decided_by: model
+  - repo: launch-template
+    pinned: false
+    decided_at: 2026-11-28
+    tier: lab
+    reason: Experiment or utility; fine to show, not work to lead with.
+    decided_by: model
+  - repo: lineage
     pinned: true
-    decided_by: human
     decided_at: 2026-11-28
-  - repo: roguelike-halfway
-    tier: lab
-    reason: Fixture row, set by hand to the eval's expected tier.
+    tier: flagship
+    reason: Finished, live tool for research lineage; no model on the request path.
+    decided_by: model
+  - repo: MacMonitor
     pinned: false
-    decided_by: human
     decided_at: 2026-11-28
-  - repo: sankey-cli
     tier: lab
-    reason: Fixture row, set by hand to the eval's expected tier.
+    reason: Experiment or utility; fine to show, not work to lead with.
+    decided_by: model
+  - repo: movie_scene_battle_analyzer
     pinned: false
-    decided_by: human
     decided_at: 2026-11-28
-  - repo: voice-turn-timer
     tier: lab
-    reason: Fixture row, set by hand to the eval's expected tier.
+    reason: Experiment or utility; fine to show, not work to lead with.
+    decided_by: model
+  - repo: novatorem
     pinned: false
-    decided_by: human
     decided_at: 2026-11-28
+    tier: lab
+    reason: Fork of someone else's project.
+    decided_by: rule
+  - repo: OurAI
+    pinned: false
+    decided_at: 2026-11-28
+    tier: lab
+    reason: Experiment or utility; fine to show, not work to lead with.
+    decided_by: model
+  - repo: real-estate-investment-analysis
+    pinned: false
+    decided_at: 2026-11-28
+    tier: lab
+    reason: Experiment or utility; fine to show, not work to lead with.
+    decided_by: model
+  - repo: Reclaimed
+    pinned: true
+    decided_at: 2026-11-28
+    tier: flagship
+    reason: Compliance rules enforced at runtime, with 366 tests and nine CI gates.
+    decided_by: model
+  - repo: SFR4
+    pinned: false
+    decided_at: 2026-11-28
+    tier: lab
+    reason: Experiment or utility; fine to show, not work to lead with.
+    decided_by: model
+  - repo: sprunki-vs-monster
+    pinned: false
+    decided_at: 2026-11-28
+    tier: lab
+    reason: Experiment or utility; fine to show, not work to lead with.
+    decided_by: model
+  - repo: svelte-accounting-agent
+    pinned: false
+    decided_at: 2026-11-28
+    tier: lab
+    reason: No description; shown as an experiment.
+    decided_by: model
+  - repo: SysMemory
+    pinned: false
+    decided_at: 2026-11-28
+    tier: lab
+    reason: Experiment or utility; fine to show, not work to lead with.
+    decided_by: model
+  - repo: Top-Github-Users
+    pinned: false
+    decided_at: 2026-11-28
+    tier: lab
+    reason: Experiment or utility; fine to show, not work to lead with.
+    decided_by: model
+  - repo: Touch-Up-D
+    pinned: false
+    decided_at: 2026-11-28
+    tier: lab
+    reason: Experiment or utility; fine to show, not work to lead with.
+    decided_by: model
+  - repo: VendorLink
+    pinned: false
+    decided_at: 2026-11-28
+    tier: lab
+    reason: Experiment or utility; fine to show, not work to lead with.
+    decided_by: model
+  - repo: VoiceFlows
+    pinned: false
+    decided_at: 2026-11-28
+    tier: lab
+    reason: Experiment or utility; fine to show, not work to lead with.
+    decided_by: model
+  - repo: YardLine
+    pinned: false
+    decided_at: 2026-11-28
+    tier: lab
+    reason: Experiment or utility; fine to show, not work to lead with.
+    decided_by: model
+  - repo: YieldFlow
+    pinned: false
+    decided_at: 2026-11-28
+    tier: lab
+    reason: Experiment or utility; fine to show, not work to lead with.
+    decided_by: model

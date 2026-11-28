@@ -21,12 +21,12 @@
   },
   {
     "label": "repos list · flagship",
-    "hint": "3 repos",
+    "hint": "4 repos",
     "href": "/#flagship"
   },
   {
     "label": "repos list · lab",
-    "hint": "8 repos",
+    "hint": "37 repos",
     "href": "/lab"
   },
   {
@@ -35,58 +35,208 @@
     "href": null
   },
   {
-    "label": "open credit-agent-evals",
-    "hint": "Python",
-    "href": "https://github.com/example-owner/credit-agent-evals"
-  },
-  {
-    "label": "open ieee-cis-fraud",
-    "hint": "Python",
-    "href": "https://github.com/example-owner/ieee-cis-fraud"
-  },
-  {
-    "label": "open paper-lineage",
+    "label": "open lineage",
     "hint": "TypeScript",
-    "href": "https://github.com/example-owner/paper-lineage"
+    "href": "https://github.com/MAKaminski/lineage"
   },
   {
-    "label": "open dotfiles",
+    "label": "open cadence",
+    "hint": "TypeScript",
+    "href": "https://github.com/MAKaminski/cadence"
+  },
+  {
+    "label": "open alpha-kite-max",
+    "hint": "Python",
+    "href": "https://github.com/MAKaminski/alpha-kite-max"
+  },
+  {
+    "label": "open Reclaimed",
+    "hint": "TypeScript",
+    "href": "https://github.com/MAKaminski/Reclaimed"
+  },
+  {
+    "label": "open movie_scene_battle_analyzer",
+    "hint": "HTML",
+    "href": "https://github.com/MAKaminski/movie_scene_battle_analyzer"
+  },
+  {
+    "label": "open Top-Github-Users",
+    "hint": "TypeScript",
+    "href": "https://github.com/MAKaminski/Top-Github-Users"
+  },
+  {
+    "label": "open kaminski-portfolio",
+    "hint": "HTML",
+    "href": "https://github.com/MAKaminski/kaminski-portfolio"
+  },
+  {
+    "label": "open genome-of-games",
+    "hint": "JavaScript",
+    "href": "https://github.com/MAKaminski/genome-of-games"
+  },
+  {
+    "label": "open svelte-accounting-agent",
+    "hint": "TypeScript",
+    "href": "https://github.com/MAKaminski/svelte-accounting-agent"
+  },
+  {
+    "label": "open launch-template",
+    "hint": "TypeScript",
+    "href": "https://github.com/MAKaminski/launch-template"
+  },
+  {
+    "label": "open goodwill-mcp",
+    "hint": "TypeScript",
+    "href": "https://github.com/MAKaminski/goodwill-mcp"
+  },
+  {
+    "label": "open OurAI",
+    "hint": "TypeScript",
+    "href": "https://github.com/MAKaminski/OurAI"
+  },
+  {
+    "label": "open elarater",
+    "hint": "TypeScript",
+    "href": "https://github.com/MAKaminski/elarater"
+  },
+  {
+    "label": "open VoiceFlows",
+    "hint": "TypeScript",
+    "href": "https://github.com/MAKaminski/VoiceFlows"
+  },
+  {
+    "label": "open alpha-gen-trading",
+    "hint": "Python",
+    "href": "https://github.com/MAKaminski/alpha-gen-trading"
+  },
+  {
+    "label": "open depot-mcp",
+    "hint": "TypeScript",
+    "href": "https://github.com/MAKaminski/depot-mcp"
+  },
+  {
+    "label": "open sprunki-vs-monster",
+    "hint": "HTML",
+    "href": "https://github.com/MAKaminski/sprunki-vs-monster"
+  },
+  {
+    "label": "open VendorLink",
+    "hint": "TypeScript",
+    "href": "https://github.com/MAKaminski/VendorLink"
+  },
+  {
+    "label": "open YardLine",
+    "hint": "TypeScript",
+    "href": "https://github.com/MAKaminski/YardLine"
+  },
+  {
+    "label": "open Ac",
     "hint": "Shell",
-    "href": "https://github.com/example-owner/dotfiles"
+    "href": "https://github.com/MAKaminski/Ac"
   },
   {
-    "label": "open ollama-bench",
-    "hint": "Python",
-    "href": "https://github.com/example-owner/ollama-bench"
+    "label": "open Kdb",
+    "hint": "",
+    "href": "https://github.com/MAKaminski/Kdb"
   },
   {
-    "label": "open voice-turn-timer",
+    "label": "open alpha-kite",
+    "hint": "JavaScript",
+    "href": "https://github.com/MAKaminski/alpha-kite"
+  },
+  {
+    "label": "open fintech-pulse",
+    "hint": "JavaScript",
+    "href": "https://github.com/MAKaminski/fintech-pulse"
+  },
+  {
+    "label": "open k-alpha",
     "hint": "TypeScript",
-    "href": "https://github.com/example-owner/voice-turn-timer"
+    "href": "https://github.com/MAKaminski/k-alpha"
   },
   {
-    "label": "open sankey-cli",
-    "hint": "TypeScript",
-    "href": "https://github.com/example-owner/sankey-cli"
+    "label": "open alpha-gen",
+    "hint": "",
+    "href": "https://github.com/MAKaminski/alpha-gen"
   },
   {
-    "label": "open roguelike-halfway",
+    "label": "open buzz",
     "hint": "Rust",
-    "href": "https://github.com/example-owner/roguelike-halfway"
+    "href": "https://github.com/MAKaminski/buzz"
   },
   {
-    "label": "open gini-tree-viz",
+    "label": "open data_analysis",
     "hint": "Python",
-    "href": "https://github.com/example-owner/gini-tree-viz"
+    "href": "https://github.com/MAKaminski/data_analysis"
   },
   {
-    "label": "open mermaid-cli",
-    "hint": "TypeScript",
-    "href": "https://github.com/example-owner/mermaid-cli"
+    "label": "open novatorem",
+    "hint": "Jinja",
+    "href": "https://github.com/MAKaminski/novatorem"
   },
   {
-    "label": "open astro-starter",
-    "hint": "TypeScript",
-    "href": "https://github.com/example-owner/astro-starter"
+    "label": "open SysMemory",
+    "hint": "JavaScript",
+    "href": "https://github.com/MAKaminski/SysMemory"
+  },
+  {
+    "label": "open YieldFlow",
+    "hint": "",
+    "href": "https://github.com/MAKaminski/YieldFlow"
+  },
+  {
+    "label": "open idealista-android-challenge",
+    "hint": "Kotlin",
+    "href": "https://github.com/MAKaminski/idealista-android-challenge"
+  },
+  {
+    "label": "open MacMonitor",
+    "hint": "Swift",
+    "href": "https://github.com/MAKaminski/MacMonitor"
+  },
+  {
+    "label": "open DesktopLens",
+    "hint": "Shell",
+    "href": "https://github.com/MAKaminski/DesktopLens"
+  },
+  {
+    "label": "open Touch-Up-D",
+    "hint": "C",
+    "href": "https://github.com/MAKaminski/Touch-Up-D"
+  },
+  {
+    "label": "open harness-engineering-alpha-kite",
+    "hint": "Python",
+    "href": "https://github.com/MAKaminski/harness-engineering-alpha-kite"
+  },
+  {
+    "label": "open kite-trade",
+    "hint": "Python",
+    "href": "https://github.com/MAKaminski/kite-trade"
+  },
+  {
+    "label": "open real-estate-investment-analysis",
+    "hint": "Python",
+    "href": "https://github.com/MAKaminski/real-estate-investment-analysis"
+  },
+  {
+    "label": "open SFR4",
+    "hint": "Python",
+    "href": "https://github.com/MAKaminski/SFR4"
+  },
+  {
+    "label": "open DevAtlas",
+    "hint": "Python",
+    "href": "https://github.com/MAKaminski/DevAtlas"
+  },
+  {
+    "label": "open AtlasAlgo",
+    "hint": "Python",
+    "href": "https://github.com/MAKaminski/AtlasAlgo"
+  },
+  {
+    "label": "open IconGenerator",
+    "hint": "Python",
+    "href": "https://github.com/MAKaminski/IconGenerator"
   }
 ]

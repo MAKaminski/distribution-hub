@@ -36,7 +36,7 @@ const path = [
       <div class="sec-head"><h2>Flagship work</h2><span class="label">score · latency · cost on every card</span></div>
       {site.flagship.length === 0
         ? <div class="state"><b>No flagship work listed yet.</b>It will appear here soon.</div>
-        : <div class="flag">{site.flagship.map((f) => (
+        : <div class:list={["flag", { four: site.flagship.length === 4 }]}>{site.flagship.map((f) => (
             <article class="card">
               <span class="label">{f.language} · updated {f.pushed_at}</span>
               <h3>{f.title}</h3>
