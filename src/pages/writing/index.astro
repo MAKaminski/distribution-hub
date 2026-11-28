@@ -1,13 +1,54 @@
 ---
 import Shell from "../../layouts/Shell.astro";
 import { site } from "../../lib/site";
+const tags = ["All", ...new Set(site.posts.flatMap((p) => p.tags))];
 ---
 <Shell title="Writing · Michael Kaminski" current="writing">
-  <div class="wrap page">
-    <span class="label">Writing</span>
-    <div class="prose"><h1>Built X. Here is what I learned.</h1></div>
-    {site.posts.length === 0
-      ? <div class="state"><b>Nothing written yet.</b>Posts will appear here.</div>
-      : <ul class="posts">{site.posts.map((p) => <li><time class="mono" datetime={p.date}>{p.date}</time><a href={`/writing/${p.slug}`}>{p.title}</a></li>)}</ul>}
+  <div class="hero-band">
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <div class="wrap"><div class="hero" style="padding-block:56px 40px">
+      <div>
+        <span class="label gold">Writing</span>
+        <h1>Built X. <em>Here is what I learned.</em></h1>
+        <p class="sub">Short posts, one per experiment. Every number comes from the repo it links to.</p>
+      </div>
+      <div class="term">
+        <div class="bar mono"><i></i><i></i><i></i><span>writing · status</span></div>
+        <pre><span class="p">$ ls writing/</span>
+<span class="g">{site.posts.length} posts</span>{site.posts[0] ? ` · latest ${site.posts[0].date}` : ""}
+<span class="d">length: 200 words or fewer</span>
+<span class="y">drafted by a tool, edited and posted by hand</span></pre>
+      </div>
+    </div></div>
   </div>
+  <div class="wrap">
+    <section style="border:0">
+      {site.posts.length === 0
+        ? <div class="state"><b>Nothing written yet.</b>Posts will appear here.</div>
+        : <>
+            <div class="sec-head">
+              <div class="chips" role="group" aria-label="Filter by tag">
+                {tags.map((t) => <button class="chip" data-tag={t} aria-pressed={t === "All" ? "true" : "false"}>{t}</button>)}
+              </div>
+              <span class="label" id="count">{site.posts.length} shown</span>
+            </div>
+            <div class="wlist" id="list">{site.posts.map((p) => (
+              <a class="wrow" href={`/writing/${p.slug}`} data-tags={p.tags.join(",")}>
+                <time class="mono" datetime={p.date}>{p.date}</time>
+                <div><h3>{p.title}</h3>{p.summary && <p>{p.summary}</p>}<div class="tags">{p.tags.map((t) => <span class="pill">{t}</span>)}</div></div>
+                <span class="about mono">{p.repo ? `${p.repo} →` : ""}</span>
+              </a>))}</div>
+            <div class="state" id="none" hidden><b>No posts with that tag.</b>Pick another one.</div>
+          </>}
+    </section>
+  </div>
+  <script is:inline>
+    document.querySelectorAll(".chip").forEach((chip) => chip.addEventListener("click", () => {
+      const tag = chip.dataset.tag; let n = 0;
+      document.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+      document.querySelectorAll("#list .wrow").forEach((el) => { const show = tag === "All" || el.dataset.tags.split(",").includes(tag); el.hidden = !show; if (show) n++; });
+      document.getElementById("count").textContent = n + " shown";
+      document.getElementById("none").hidden = n > 0;
+    }));
+  </script>
 </Shell>

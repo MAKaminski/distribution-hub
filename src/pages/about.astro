@@ -1,11 +1,66 @@
 ---
 import Shell from "../layouts/Shell.astro";
+import { site } from "../lib/site";
+const path = [
+  ["Liquidity management", "transactions and cash positions"],
+  ["Underwriting", "who gets credit, at what price"],
+  ["Collections", "queues, contact strategy, cures"],
+  ["Servicing", "the long tail of every loan"],
+  ["LLM agents", "in production, with evals"],
+];
+const { github, linkedin, email } = site.contact;
 ---
 <Shell title="About · Michael Kaminski" current="about">
-  <div class="wrap page"><div class="prose">
-    <span class="label">About</span>
-    <h1>Product and engineering leader in regulated lending.</h1>
-    <p>I ship LLM agents inside regulated lending operations, with the evals, latency and token-cost math to prove it. 20+ years in liquidity management, underwriting, collections and servicing.</p>
-    <p>Everything on this site uses public datasets. The flagship work is on the <a href="/">front page</a>; smaller experiments are in the <a href="/lab">lab</a>.</p>
-  </div></div>
+  <div class="hero-band">
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <div class="wrap"><div class="hero">
+      <div>
+        <span class="label gold">About</span>
+        <h1>I put LLM agents to work in lending, and I <em>bring the receipts</em>.</h1>
+        <p class="sub"><b>20+ years</b> in liquidity management, underwriting, collections and servicing. Product and engineering leader.</p>
+        <div class="cta"><a class="btn pri" href="/#flagship">See the flagship work</a><a class="btn sec" href="/writing">Read the writing</a></div>
+      </div>
+      <div class="term">
+        <div class="bar mono"><i></i><i></i><i></i><span>whoami</span></div>
+        <pre><span class="p">$ whoami --verbose</span>
+role      product and engineering leader
+domain    <span class="g">regulated lending operations</span>
+ships     LLM agents, with evals
+proves    <span class="g">pass rate · p95 ms · $ per call</span>
+data      public datasets only on this site
+<span class="y">open to: AI labs · AI-focused credit funds</span></pre>
+      </div>
+    </div></div>
+  </div>
+  <div class="wrap">
+    <section>
+      <div class="sec-head"><h2><span class="gold">20+ years</span> from the money side to the model side</h2><span class="label">same job each time: move money safely, then prove it</span></div>
+      <div class="path">{path.map(([name, note]) => <div><b>{name}</b><span>{note}</span></div>)}</div>
+    </section>
+    <section>
+      <div class="sec-head"><h2>How I work</h2><span class="label">three habits</span></div>
+      <div class="tiles">
+        <div class="tile" style="--c:var(--green)"><b>Evals before the build</b><span>Every model step gets a golden case, an edge case and a case it must refuse, written first. They are the acceptance test.</span></div>
+        <div class="tile" style="--c:var(--blue)"><b>Cheapest tier that works</b><span>Rules, then a local model, then an API call. A model only does the one step that needs judgment.</span></div>
+        <div class="tile" style="--c:var(--pink)"><b>The math is on the page</b><span>Latency by hop, tokens by call, dollars by month. Estimated before, measured after.</span></div>
+      </div>
+    </section>
+    <section>
+      <div class="sec-head"><h2>What you will find here</h2></div>
+      <div class="tiles">
+        <a class="tile" href="/#flagship" style="--c:var(--gold);text-decoration:none"><b>Flagship work →</b><span>{site.flagship.length} finished projects, each with a score, a latency and a cost.</span></a>
+        <a class="tile" href="/lab" style="--c:var(--gold);text-decoration:none"><b>The lab →</b><span>{site.lab.length} experiments. Built for fun, use freely.</span></a>
+        <a class="tile" href="/writing" style="--c:var(--gold);text-decoration:none"><b>Writing →</b><span>{site.posts.length} short posts on what each build taught me.</span></a>
+      </div>
+    </section>
+    {(github || linkedin || email) && (
+      <section style="border:0">
+        <div class="sec-head"><h2>Get in touch</h2></div>
+        <div class="contact">
+          {github && <a class="btn sec" href={github}>GitHub</a>}
+          {linkedin && <a class="btn sec" href={linkedin}>LinkedIn</a>}
+          {email && <a class="btn sec" href={`mailto:${email}`}>{email}</a>}
+        </div>
+      </section>)}
+  </div>
 </Shell>

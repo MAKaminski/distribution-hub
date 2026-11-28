@@ -11,9 +11,10 @@ export const POSITIONING =
   "Product and engineering leader who ships LLM agents inside regulated lending operations, with the evals, latency and token-cost math to prove it. 20+ years in liquidity management, underwriting, collections and servicing.";
 
 export type Card = { name: string; title: string; description: string; language: string; pushed_at: string; stars: number; fork: boolean; html_url: string; metrics: { label: string; value: string }[] };
-export type Post = { slug: string; title: string; date: string; tags: string[]; repo?: string };
+export type Post = { slug: string; title: string; date: string; tags: string[]; summary: string; words: number; repo?: string };
+export type Contact = { github: string; linkedin: string; email: string };
 export type Hero = { fixture: boolean; title: string; lines: { c: string; t: string }[] };
-export type SiteData = { source: string; inventory_date: string; hero: Hero; flagship: Card[]; lab: Card[]; posts: Post[] };
+export type SiteData = { source: string; inventory_date: string; hero: Hero; contact: Contact; flagship: Card[]; lab: Card[]; posts: Post[] };
 
 type Flagship = Record<string, { title?: string; metrics?: { label: string; value: string }[] }>;
 
@@ -23,14 +24,16 @@ export function readPosts(root: string): Post[] {
   return readdirSync(dir)
     .filter((f) => f.endsWith(".md"))
     .map((f): Post => {
-      const m = readFileSync(join(dir, f), "utf8").match(/^---\n([\s\S]*?)\n---/);
+      const raw = readFileSync(join(dir, f), "utf8");
+      const m = raw.match(/^---\n([\s\S]*?)\n---/);
       if (!m) throw new UserError(`writing/${f}: missing frontmatter`);
-      const fm = parse(m[1]) as { title?: unknown; date?: unknown; tags?: unknown; repo?: unknown };
+      const fm = parse(m[1]) as { title?: unknown; date?: unknown; tags?: unknown; repo?: unknown; summary?: unknown };
+      const words = raw.slice(m[0].length).trim().split(/\s+/).filter(Boolean).length;
       const date = fm.date instanceof Date ? fm.date.toISOString().slice(0, 10) : String(fm.date);
       if (typeof fm.title !== "string" || !fm.title) throw new UserError(`writing/${f}: title is required`);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new UserError(`writing/${f}: date must be absolute, YYYY-MM-DD`);
       if (!Array.isArray(fm.tags)) throw new UserError(`writing/${f}: tags must be a list`);
-      return { slug: f.replace(/\.md$/, ""), title: fm.title, date, tags: fm.tags.map(String), ...(typeof fm.repo === "string" ? { repo: fm.repo } : {}) };
+      return { slug: f.replace(/\.md$/, ""), title: fm.title, date, tags: fm.tags.map(String), summary: typeof fm.summary === "string" ? fm.summary : "", words, ...(typeof fm.repo === "string" ? { repo: fm.repo } : {}) };
     })
     .sort((a, b) => b.date.localeCompare(a.date));
 }
@@ -50,7 +53,9 @@ export function buildSite(root: string, inv: Inventory, tiers: TierRow[]): SiteD
   const flagship = cards("flagship").sort((a, b) => Number(pinned.has(b.name)) - Number(pinned.has(a.name)) || b.pushed_at.localeCompare(a.pushed_at));
   const lab = cards("lab").sort((a, b) => b.pushed_at.localeCompare(a.pushed_at));
   const hero = readYamlIfExists<Hero>(join(root, "content", "hero.yaml"), { fixture: false, title: "", lines: [] });
-  return { source: inv.source, inventory_date: inv.fetched_at, hero, flagship, lab, posts: readPosts(root) };
+  const c = readYamlIfExists<Partial<Contact>>(join(root, "content", "contact.yaml"), {});
+  const contact: Contact = { github: c.github ?? "", linkedin: c.linkedin ?? "", email: c.email ?? "" };
+  return { source: inv.source, inventory_date: inv.fetched_at, hero, contact, flagship, lab, posts: readPosts(root) };
 }
 
 export function writeSite(root: string, data: SiteData): void {

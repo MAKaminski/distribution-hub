@@ -117,6 +117,7 @@ erDiagram
     string title
     date date
     string_list tags
+    string summary "optional"
     string repo FK "optional"
   }
   SITE_DATA {
@@ -191,9 +192,9 @@ flowchart LR
 |---|---|---|---|---|---|
 | `/` | hero, flagship cards, latest writing | launch | none | `site.json` | `docs/mockups/distribution-hub.html` |
 | `/lab` | experiment grid, language filter | nav, palette | none | `site.json` | same file |
-| `/writing` | post list | nav, home | none | `site.json` | none yet (open item) |
-| `/writing/[slug]` | one post | list, home | none | `writing/*.md` | none yet (open item) |
-| `/about` | short about | nav | none | static | none yet (open item) |
+| `/writing` | post list | nav, home | none | `site.json` | same file |
+| `/writing/[slug]` | one post | list, home | none | `writing/*.md` | same file |
+| `/about` | short about | nav | none | static | same file |
 
 ### Actions
 
@@ -394,9 +395,9 @@ stateDiagram-v2
 |---|---|
 | Layer / rung | Back-end · MVP |
 | Trigger | dist site build |
-| Input | inventory; tiers.yaml; writing/*.md frontmatter {title, date, tags, repo?}; content/flagship.yaml (optional titles and metrics); content/hero.yaml (hero terminal lines) |
+| Input | inventory; tiers.yaml; writing/*.md frontmatter {title, date, tags, repo?, summary?}; content/contact.yaml (public contact links); content/flagship.yaml (optional titles and metrics); content/hero.yaml (hero terminal lines) |
 | Processing | 1. **rule**: Validate tiers and frontmatter (absolute dates).<br>2. **rule**: Join tiers to repos; drop every private-tier or private-on-GitHub repo.<br>3. **rule**: Write src/data/site.json and src/data/palette.json (palette entries come from commands.yaml). |
-| Output | SiteData {source, inventory_date, hero, flagship[], lab[], posts[]}. site data: stale -> built. |
+| Output | SiteData {source, inventory_date, hero, contact, flagship[], lab[], posts[]}. site data: stale -> built. |
 | Fails as | bad frontmatter or tier row -> exit 1 naming the file and field |
 | Accept | tests/site.test.ts: a private repo never appears in site.json |
 | Budget | p95 300 ms; site.json 50 KB or less; $0 |

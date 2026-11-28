@@ -50,12 +50,12 @@ processes:
     layer: Back-end
     rung: MVP
     trigger: "dist site build"
-    input: "inventory; tiers.yaml; writing/*.md frontmatter {title, date, tags, repo?}; content/flagship.yaml (optional titles and metrics); content/hero.yaml (hero terminal lines)"
+    input: "inventory; tiers.yaml; writing/*.md frontmatter {title, date, tags, repo?, summary?}; content/contact.yaml (public contact links); content/flagship.yaml (optional titles and metrics); content/hero.yaml (hero terminal lines)"
     steps:
       - { kind: rule, does: "Validate tiers and frontmatter (absolute dates)." }
       - { kind: rule, does: "Join tiers to repos; drop every private-tier or private-on-GitHub repo." }
       - { kind: rule, does: "Write src/data/site.json and src/data/palette.json (palette entries come from commands.yaml)." }
-    output: "SiteData {source, inventory_date, hero, flagship[], lab[], posts[]}. site data: stale -> built."
+    output: "SiteData {source, inventory_date, hero, contact, flagship[], lab[], posts[]}. site data: stale -> built."
     fails_as: ["bad frontmatter or tier row -> exit 1 naming the file and field"]
     accept: "tests/site.test.ts: a private repo never appears in site.json"
     budget: "p95 300 ms; site.json 50 KB or less; $0"

@@ -1,18 +1,40 @@
 ---
 import Shell from "../../layouts/Shell.astro";
+import { site } from "../../lib/site";
 export function getStaticPaths() {
   const posts = import.meta.glob("../../../writing/*.md", { eager: true });
   return Object.entries(posts).map(([path, post]) => ({ params: { slug: path.split("/").pop().replace(/\.md$/, "") }, props: { post } }));
 }
 const { post } = Astro.props;
-const { Content, frontmatter } = post;
-const date = new Date(frontmatter.date).toISOString().slice(0, 10);
+const { Content } = post;
+const i = site.posts.findIndex((p) => p.slug === Astro.params.slug);
+const meta = site.posts[i];
+const newer = site.posts[i - 1];
+const older = site.posts[i + 1];
+const card = [...site.flagship, ...site.lab].find((c) => c.name === meta.repo);
 ---
-<Shell title={`${frontmatter.title} · Michael Kaminski`} current="writing">
-  <article class="wrap page"><div class="prose">
-    <time class="label" datetime={date}>{date}</time>
-    <h1>{frontmatter.title}</h1>
-    <Content />
-    <p><a class="mono" href="/writing">← All writing</a></p>
-  </div></article>
+<Shell title={`${meta.title} · Michael Kaminski`} current="writing">
+  <div class="wrap"><div class="article">
+    <article class="prose">
+      <span class="label"><span class="gold">{meta.date}</span> · {meta.tags.join(" · ")} · {meta.words} words</span>
+      <h1>{meta.title}</h1>
+      {meta.summary && <p class="lede">{meta.summary}</p>}
+      <Content />
+      <div class="pager mono">
+        {older ? <a href={`/writing/${older.slug}`}>← {older.title}</a> : <span></span>}
+        {newer ? <a href={`/writing/${newer.slug}`}>{newer.title} →</a> : <a href="/writing">All writing →</a>}
+      </div>
+    </article>
+    <aside class="side">
+      {card && (
+        <div class="card">
+          <span class="label">The repo this is about</span>
+          <h3>{card.title}</h3>
+          <p>{card.description}</p>
+          {card.metrics.length > 0 && <div class="metrics">{card.metrics.map((m) => <div><span class="label">{m.label}</span><b>{m.value}</b></div>)}</div>}
+          <div class="foot mono"><span>{card.name}</span><a href={card.html_url}>Read the code →</a></div>
+        </div>)}
+      <div class="tile" style="--c:var(--pink)"><b>More like this</b><span class="mono"><a href="/writing" style="color:var(--blue)">All writing →</a></span></div>
+    </aside>
+  </div></div>
 </Shell>

@@ -43,6 +43,11 @@
       }
     ]
   },
+  "contact": {
+    "github": "https://github.com/MAKaminski",
+    "linkedin": "",
+    "email": ""
+  },
   "flagship": [
     {
       "name": "credit-agent-evals",
@@ -216,6 +221,8 @@
         "evals",
         "agents"
       ],
+      "summary": "The must-refuse cases failed before the golden ones did. What that says about where to spend the first week.",
+      "words": 24,
       "repo": "credit-agent-evals"
     },
     {
@@ -226,6 +233,8 @@
         "latency",
         "cost"
       ],
+      "summary": "A latency budget for a fraud score, hop by hop, with the dollar figure each hop adds per thousand calls.",
+      "words": 15,
       "repo": "ieee-cis-fraud"
     }
   ]
