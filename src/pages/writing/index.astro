@@ -1,0 +1,13 @@
+---
+import Shell from "../../layouts/Shell.astro";
+import { site } from "../../lib/site";
+---
+<Shell title="Writing · Michael Kaminski" current="writing">
+  <div class="wrap page">
+    <span class="label">Writing</span>
+    <div class="prose"><h1>Built X. Here is what I learned.</h1></div>
+    {site.posts.length === 0
+      ? <div class="state"><b>Nothing written yet.</b>Posts will appear here.</div>
+      : <ul class="posts">{site.posts.map((p) => <li><time class="mono" datetime={p.date}>{p.date}</time><a href={`/writing/${p.slug}`}>{p.title}</a></li>)}</ul>}
+  </div>
+</Shell>

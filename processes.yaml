@@ -1,0 +1,185 @@
+# The one process registry. commands.yaml names a process per command; the cards, state cards,
+# interaction directory and use-case traces in ARCHITECTURE.md are generated from this file.
+# Step kinds: rule (code, Tier 0, unit test) · judgment (model, eval pairs) · human (recorded as state).
+processes:
+  - id: MW.github.repos.list
+    layer: Middleware
+    rung: MVP
+    trigger: "dist repos list; or the first classify / apply / site build with no cached inventory"
+    input: "source: github|fixture (MVD). github needs a signed-in gh; the token never leaves gh."
+    steps:
+      - { kind: rule, does: "Send one paginated GraphQL query (50 repos per page) through the read-only wrapper." }
+      - { kind: rule, does: "Map each node to Repo; cut the README to 2 KB." }
+      - { kind: rule, does: "Write .dist/inventory.json (github only)." }
+    output: "Repo[] {name, description, readme_head, languages[], stars, pushed_at, fork, private, archived, topics[], html_url}. inventory: absent -> fetched."
+    fails_as: ["gh missing or signed out -> exit 2 with the gh error", "GitHub error or rate limit -> 2 retries with backoff, then exit 2", "fixture file missing -> exit 2"]
+    accept: "tests/gh-read.test.ts: a mutation is rejected; a recorded response maps to Repo[]"
+    budget: "p95 20 s per page (timeout); $0"
+  - id: AI.repo.classify
+    layer: Middleware — AI
+    rung: MVP
+    trigger: "dist repos classify"
+    input: "Repo[] from MW.github.repos.list (all eight MVD fields); denylist terms from IN.guard.check's source; engine: auto|ollama|haiku|rules"
+    steps:
+      - { kind: rule, does: "Already private, or name/description/README hits the denylist -> private. These repos are never sent to a model." }
+      - { kind: rule, does: "Fork -> lab." }
+      - { kind: rule, does: "Exact-input cache lookup: sha256(prompt version + model + inputs)." }
+      - { kind: judgment, does: "Return {tier, reason} for one repo. Ollama if it answers on localhost:11434 (Tier 1), else Haiku with no extended thinking (Tier 2)." }
+      - { kind: rule, does: "Validate: tier in the enum, reason 20 words or fewer. One retry, then unclassified." }
+      - { kind: rule, does: "If the text reads like client or internal work and the model did not say private, force private." }
+      - { kind: human, does: "With --write, rows merge into tiers.yaml; the owner edits any row and sets decided_by: human." }
+    output: "{rows: TierRow[], unclassified: string[]}. tier row: unclassified -> proposed."
+    fails_as: ["no model and engine auto -> exit 2, listing how many repos need one", "invalid model answer twice -> repo reported unclassified, run continues", "model HTTP error or 10 s timeout -> exit 2"]
+    accept: "evals/repo-classify.yaml: 6/6 expected tiers and 100% schema-valid, re-run on any prompt-version or model change. Rule and refusal layers: tests/classify.test.ts."
+    budget: "per repo ~900 in / ~60 out tokens; Haiku $0.0012 per repo, about $0.036 per 30 repos (est.); Ollama $0; cache hit $0; 10 s timeout per call"
+    evals: evals/repo-classify.yaml
+  - id: MW.github.repos.apply
+    layer: Middleware
+    rung: "MVP (dry run) / E1"
+    trigger: "dist repos apply"
+    input: "inventory; tiers.yaml + tiers.private.yaml; mode: org|topic; org; yes / dry-run"
+    steps:
+      - { kind: rule, does: "Refuse --yes (MVP), --yes with --dry-run, and --yes with the fixture source." }
+      - { kind: rule, does: "Build one PlanRow per repo: action and its side effect." }
+      - { kind: human, does: "The owner reads the table. E1: --yes applies it; the approval is the flag plus the plan hash." }
+    output: "PlanRow[] {repo, tier, now, action, effect}. MVP: no state change. E1: tier row approved -> applied."
+    fails_as: ["--yes in the MVP -> exit 1, nothing changed", "unknown mode -> exit 1"]
+    accept: "tests/apply.test.ts: default is a dry run; --yes is refused; no source file outside gh-read can reach GitHub"
+    budget: "p95 300 ms after inventory; $0"
+  - id: BE.site.build
+    layer: Back-end
+    rung: MVP
+    trigger: "dist site build"
+    input: "inventory; tiers.yaml; writing/*.md frontmatter {title, date, tags, repo?}; content/flagship.yaml (optional titles and metrics); content/hero.yaml (hero terminal lines)"
+    steps:
+      - { kind: rule, does: "Validate tiers and frontmatter (absolute dates)." }
+      - { kind: rule, does: "Join tiers to repos; drop every private-tier or private-on-GitHub repo." }
+      - { kind: rule, does: "Write src/data/site.json and src/data/palette.json (palette entries come from commands.yaml)." }
+    output: "SiteData {source, inventory_date, hero, flagship[], lab[], posts[]}. site data: stale -> built."
+    fails_as: ["bad frontmatter or tier row -> exit 1 naming the file and field"]
+    accept: "tests/site.test.ts: a private repo never appears in site.json"
+    budget: "p95 300 ms; site.json 50 KB or less; $0"
+  - id: BE.profile.build
+    layer: Back-end
+    rung: MVP
+    trigger: "dist profile build"
+    input: "inventory; tiers.yaml"
+    steps:
+      - { kind: rule, does: "Render the positioning line and public flagship repos into profile/README.md." }
+      - { kind: human, does: "The owner copies it into the profile repo by hand." }
+    output: "{path, flagship}. A draft file only; nothing is pushed."
+    fails_as: ["bad tier row -> exit 1"]
+    accept: "tests/site.test.ts: draft lists public flagships only"
+    budget: "p95 300 ms; $0"
+  - id: AI.post.draft
+    layer: Middleware — AI
+    rung: E2
+    trigger: "dist post draft --repo <name>"
+    input: "repo README and recent commit subjects (E2)"
+    steps:
+      - { kind: rule, does: "Fetch README and commits; refuse a private-tier repo." }
+      - { kind: judgment, does: "Draft 200 words or fewer using only facts in the input, plain voice. Ollama or Haiku." }
+      - { kind: rule, does: "Run IN.guard.check on the draft; a finding blocks the write." }
+      - { kind: human, does: "The owner edits and publishes. Nothing is posted by this tool." }
+    output: "drafts/<date>-<repo>.md. draft: absent -> drafted."
+    fails_as: ["MVP: exit 1, 'ships in rung E2'"]
+    accept: "evals/post-draft.yaml (written at E2, before the build): golden, edge, must-refuse"
+    budget: "about $0.002 per draft on Haiku (est.); TBD — measure at E2"
+    evals: "evals/post-draft.yaml (E2)"
+  - id: IN.guard.check
+    layer: Infrastructure
+    rung: MVP
+    trigger: "dist guard check; git pre-commit and commit-msg hooks; pnpm build (before and after the site build); CI"
+    input: "denylist terms from DIST_DENYLIST or the gitignored config/denylist.txt; paths (default: every file git would publish); --git"
+    steps:
+      - { kind: rule, does: "No term list -> stop with exit 2 (fail closed). Denylist or private tiers tracked by git -> exit 1." }
+      - { kind: rule, does: "Normalise (NFKC, lower case) and match each term as a substring, and again with separators removed." }
+      - { kind: rule, does: "With --git: scan commit messages, author names and ref names." }
+    output: "{scanned, findings: Finding[] {where, line, term#}}. The term itself is never printed."
+    fails_as: ["any finding -> exit 1", "no denylist -> exit 2"]
+    accept: "tests/guard.test.ts: fails on a planted name (any case, hyphenated, joined); passes clean; fails closed with no list"
+    budget: "p95 1 s for the repo plus the built site; $0"
+  - id: IN.docs.build
+    layer: Infrastructure
+    rung: MVP
+    trigger: "dist docs build; CI runs it with --check"
+    input: "commands.yaml; processes.yaml; ARCHITECTURE.md"
+    steps:
+      - { kind: rule, does: "Render the command table, process cards, state cards, interaction directory and traces." }
+      - { kind: rule, does: "Replace the generated blocks; with --check, compare only." }
+    output: "{changed: string[]}"
+    fails_as: ["drift under --check -> exit 1 naming the blocks", "a marker missing from ARCHITECTURE.md -> exit 1"]
+    accept: "tests/registry.test.ts: every command names a process, every process is in a trace, every judgment step has eval pairs"
+    budget: "p95 300 ms; $0"
+  - id: FE.site.render
+    layer: Front-end
+    rung: MVP
+    trigger: "a visitor opens a route; a build (pnpm build)"
+    input: "src/data/site.json; src/data/palette.json; writing/*.md"
+    steps:
+      - { kind: rule, does: "Astro renders each route to static HTML. A production build on fixture data is refused." }
+      - { kind: rule, does: "In the browser: language filter on /lab and the command palette, both local." }
+    output: "static HTML in dist/"
+    fails_as: ["site.json missing -> the build fails; no broken page ships", "no rows for a section -> the designed empty state"]
+    accept: "pnpm build emits /, /lab, /writing, /about; the guard passes on dist/"
+    budget: "LCP 2.5 s or less; JS 10 KB gzip or less; CLS 0.1 or less"
+states:
+  - component: inventory
+    holds: "the last list of the account's repos"
+    lives_in: ".dist/inventory.json (gitignored); fixtures/repos.json for the fixture source"
+    states: "absent -> fetched"
+    invariants: "never committed; README text cut to 2 KB"
+    read_by: [AI.repo.classify, MW.github.repos.apply, BE.site.build, BE.profile.build]
+    written_by: [MW.github.repos.list]
+  - component: tier row
+    holds: "one repo's tier, reason, pin intent, who decided and when"
+    lives_in: "tiers.yaml (flagship, lab; committed) and tiers.private.yaml (private; gitignored)"
+    states: "unclassified -> proposed -> approved -> applied"
+    invariants: "a row with decided_by: human is never overwritten; tiers.yaml holds no private row"
+    read_by: [MW.github.repos.apply, BE.site.build, BE.profile.build]
+    written_by: [AI.repo.classify, MW.github.repos.apply]
+  - component: classify cache
+    holds: "one model verdict per input hash"
+    lives_in: ".dist/cache/classify/<sha256>.json (gitignored)"
+    states: "stateless"
+    invariants: "key covers prompt version, model and every input field"
+    read_by: [AI.repo.classify]
+    written_by: [AI.repo.classify]
+  - component: site data
+    holds: "what the site shows: flagship cards, lab cards, post list, palette entries"
+    lives_in: "src/data/site.json and src/data/palette.json (committed)"
+    states: "stale -> built"
+    invariants: "no private repo; source is recorded, and source: fixture cannot build for production"
+    read_by: [FE.site.render]
+    written_by: [BE.site.build]
+  - component: denylist
+    holds: "names that must never be published"
+    lives_in: "config/denylist.txt on the owner's machine (gitignored); DIST_DENYLIST secret in GitHub Actions and Vercel"
+    states: "stateless"
+    invariants: "never committed, never printed"
+    read_by: [IN.guard.check, AI.repo.classify]
+    written_by: []
+  - component: draft
+    holds: "a post draft awaiting the owner's edit (E2)"
+    lives_in: "drafts/"
+    states: "absent -> drafted"
+    invariants: "passes the guard before it is written; never posted by the tool"
+    read_by: []
+    written_by: [AI.post.draft]
+interactions:
+  - { from: MW.github.repos.list, to: "GitHub GraphQL", via: "gh api graphql (query only)", sync: sync, payload: "one page of 50 repos", timeout: "20 s; 2 retries with backoff; then exit 2" }
+  - { from: AI.repo.classify, to: MW.github.repos.list, via: "function call / .dist/inventory.json", sync: sync, payload: "Repo[]", timeout: "inherits" }
+  - { from: AI.repo.classify, to: "Ollama", via: "POST localhost:11434/api/chat", sync: sync, payload: "one repo's fields", timeout: "10 s; no retry on transport; falls to exit 2" }
+  - { from: AI.repo.classify, to: "Anthropic API", via: "POST /v1/messages", sync: sync, payload: "one repo's fields", timeout: "10 s; one retry on an invalid answer; then unclassified" }
+  - { from: MW.github.repos.apply, to: MW.github.repos.list, via: "function call", sync: sync, payload: "Repo[]", timeout: "inherits" }
+  - { from: BE.site.build, to: MW.github.repos.list, via: "function call", sync: sync, payload: "Repo[]", timeout: "inherits" }
+  - { from: BE.profile.build, to: MW.github.repos.list, via: "function call", sync: sync, payload: "Repo[]", timeout: "inherits" }
+  - { from: AI.post.draft, to: IN.guard.check, via: "function call (E2)", sync: sync, payload: "draft text", timeout: "none" }
+  - { from: FE.site.render, to: BE.site.build, via: "file: src/data/site.json", sync: async, payload: "SiteData", timeout: "none; a missing file fails the build" }
+  - { from: IN.docs.build, to: "registries", via: "file read", sync: sync, payload: "commands.yaml, processes.yaml", timeout: "none" }
+traces:
+  - { id: UC1, use_case: "Tier the repos", actor: owner, trigger: "dist repos classify --write", processes: [MW.github.repos.list, AI.repo.classify, MW.github.repos.apply], end_state: "tier rows proposed; dry-run plan on screen; GitHub unchanged" }
+  - { id: UC2, use_case: "Publish the site", actor: owner, trigger: "git push to main", processes: [BE.site.build, BE.profile.build, IN.guard.check, FE.site.render, IN.docs.build], end_state: "site data built; static site deployed" }
+  - { id: UC3, use_case: "Classify with no model (degraded)", actor: owner, trigger: "dist repos classify with no Ollama and no key", processes: [MW.github.repos.list, AI.repo.classify], end_state: "exit 2; rule-decided rows shown with --engine rules; the rest stay unclassified" }
+  - { id: UC4, use_case: "A banned name is stopped", actor: owner, trigger: "git commit", processes: [IN.guard.check], end_state: "commit refused; file and line shown; nothing leaves the machine" }
+  - { id: UC5, use_case: "Draft a post (E2)", actor: owner, trigger: "dist post draft --repo <name>", processes: [MW.github.repos.list, AI.post.draft, IN.guard.check], end_state: "draft: drafted; nothing posted" }

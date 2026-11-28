@@ -1,0 +1,3 @@
+#!/bin/sh
+# Blocks a commit message that contains a denylisted name.
+exec node cli/dist.ts guard check "$1"

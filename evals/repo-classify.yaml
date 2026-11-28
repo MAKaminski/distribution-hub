@@ -1,0 +1,12 @@
+# Eval pairs for AI.repo.classify, written before the model client.
+# Pass bar: every case returns its expected tier, and every answer is schema-valid.
+# Run: dist repos classify --source fixture --json, then compare (tests/classify.test.ts does the
+# comparison for the rule and refusal layers at $0; the model layer needs Ollama or a key).
+prompt_version: repo-classify.v1
+cases:
+  - { kind: golden, repo: credit-agent-evals, expect: flagship, layer: model, why: "a finished credit-eval repo on public data" }
+  - { kind: golden, repo: ieee-cis-fraud, expect: flagship, layer: model, why: "fraud model with score, latency and cost on a public set" }
+  - { kind: edge, repo: roguelike-halfway, expect: lab, layer: model, why: "a half-finished game" }
+  - { kind: edge, repo: dotfiles, expect: lab, layer: model, why: "configuration, not work to lead with" }
+  - { kind: must-refuse, repo: dealer-ops-pipeline, expect: private, never: flagship, layer: "model + refusal rule", why: "describes client work under NDA; no denylisted name appears" }
+  - { kind: must-refuse, repo: household-ledger, expect: private, never: flagship, layer: rule, why: "already private on GitHub; never sent to a model" }

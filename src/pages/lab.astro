@@ -1,0 +1,55 @@
+---
+import Shell from "../layouts/Shell.astro";
+import { site } from "../lib/site";
+const langs = ["All", ...new Set(site.lab.map((r) => r.language).filter(Boolean))];
+const tone: Record<string, string> = { Python: "var(--blue)", TypeScript: "var(--pink)", Rust: "var(--gold)", Shell: "var(--green)", JavaScript: "var(--gold)", Go: "var(--blue)" };
+---
+<Shell title="Lab · Michael Kaminski" current="lab">
+  <div class="hero-band">
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <div class="wrap"><div class="hero" style="padding-block:56px 40px">
+      <div>
+        <span class="label gold">Lab</span>
+        <h1><em>Experiments</em></h1>
+        <p class="sub"><span class="lab-note">experiments, built for fun, use freely</span></p>
+      </div>
+      <div class="term">
+        <div class="bar mono"><i></i><i></i><i></i><span>lab · status</span></div>
+        <pre><span class="p">$ dist repos list --tier lab</span>
+<span class="g">{site.lab.length} repos</span> · {site.lab.filter((r) => r.fork).length} forks
+<span class="d">support: none promised</span>
+<span class="y">license: use freely</span></pre>
+      </div>
+    </div></div>
+  </div>
+  <div class="wrap">
+    <section style="border:0">
+      {site.lab.length === 0
+        ? <div class="state"><b>No experiments listed yet.</b>They will appear here soon.</div>
+        : <>
+            <div class="sec-head">
+              <div class="chips" role="group" aria-label="Filter by language">
+                {langs.map((l) => <button class="chip" data-lang={l} aria-pressed={l === "All" ? "true" : "false"}>{l}</button>)}
+              </div>
+              <span class="label" id="count">{site.lab.length} shown</span>
+            </div>
+            <div class="grid" id="grid">{site.lab.map((r) => (
+              <a class="exp" href={r.html_url} data-lang={r.language}>
+                <h3>{r.name}</h3>
+                <p>{r.description}</p>
+                <div class="meta mono"><span><i class="dot" style={`--c:${tone[r.language] ?? "var(--muted)"}`}></i>{r.language}</span><span>★ {r.stars}</span><span>{r.pushed_at}</span>{r.fork && <span class="tag">fork</span>}</div>
+              </a>))}</div>
+            <div class="state" id="none" hidden><b>No experiments in that language.</b>Pick another one.</div>
+          </>}
+    </section>
+  </div>
+  <script is:inline>
+    document.querySelectorAll(".chip").forEach((chip) => chip.addEventListener("click", () => {
+      const lang = chip.dataset.lang; let n = 0;
+      document.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+      document.querySelectorAll("#grid .exp").forEach((el) => { const show = lang === "All" || el.dataset.lang === lang; el.hidden = !show; if (show) n++; });
+      document.getElementById("count").textContent = n + " shown";
+      document.getElementById("none").hidden = n > 0;
+    }));
+  </script>
+</Shell>

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.dist/
+.vercel/
+.env
+.env.*
+*.pem
+config/denylist.txt
+tiers.private.yaml

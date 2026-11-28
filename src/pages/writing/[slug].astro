@@ -1,0 +1,18 @@
+---
+import Shell from "../../layouts/Shell.astro";
+export function getStaticPaths() {
+  const posts = import.meta.glob("../../../writing/*.md", { eager: true });
+  return Object.entries(posts).map(([path, post]) => ({ params: { slug: path.split("/").pop().replace(/\.md$/, "") }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content, frontmatter } = post;
+const date = new Date(frontmatter.date).toISOString().slice(0, 10);
+---
+<Shell title={`${frontmatter.title} · Michael Kaminski`} current="writing">
+  <article class="wrap page"><div class="prose">
+    <time class="label" datetime={date}>{date}</time>
+    <h1>{frontmatter.title}</h1>
+    <Content />
+    <p><a class="mono" href="/writing">← All writing</a></p>
+  </div></article>
+</Shell>

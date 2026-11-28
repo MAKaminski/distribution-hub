@@ -1,0 +1,3 @@
+#!/bin/sh
+# Blocks a commit that would publish a denylisted name. Installed by `pnpm i` (core.hooksPath).
+exec node cli/dist.ts guard check

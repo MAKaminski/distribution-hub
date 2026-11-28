@@ -1,0 +1,3 @@
+#!/bin/sh
+# Last check before anything leaves this machine: files, commit messages, authors, branch names.
+exec node cli/dist.ts guard check --git

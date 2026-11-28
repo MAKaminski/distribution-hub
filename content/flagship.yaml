@@ -1,0 +1,11 @@
+# Optional display titles and metric strips for flagship cards, keyed by repo name.
+# FIXTURE VALUES: every number below is a placeholder. Real figures arrive with rungs E3 to E5.
+ieee-cis-fraud:
+  title: Fraud scoring on IEEE-CIS
+  metrics: [{ label: AUC, value: "0.94" }, { label: p95, value: "38 ms" }, { label: "$/1K scores", value: "$0.02" }]
+credit-agent-evals:
+  title: Evals for credit and collections agents
+  metrics: [{ label: pass rate, value: "96%" }, { label: TTFT p95, value: "410 ms" }, { label: "$/case", value: "$0.004" }]
+paper-lineage:
+  title: Paper lineage
+  metrics: [{ label: papers, value: "1,240" }, { label: query p95, value: "85 ms" }, { label: run cost, value: "$0" }]

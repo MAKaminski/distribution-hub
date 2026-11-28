@@ -1,0 +1,71 @@
+# FIXTURE: these repos are synthetic (see fixtures/README.md). Run `dist repos classify --write` against GitHub to replace them.
+# Public tiers (flagship, lab). Source of truth for the site and the apply plan.
+# Edit a row by hand to overrule it: set decided_by: human and classify will leave it alone.
+fixture: true
+repos:
+  - repo: astro-starter
+    tier: lab
+    reason: Fork of someone else's project.
+    pinned: false
+    decided_by: rule
+    decided_at: 2026-11-28
+  - repo: credit-agent-evals
+    tier: flagship
+    reason: Fixture row, set by hand to the eval's expected tier.
+    pinned: true
+    decided_by: human
+    decided_at: 2026-11-28
+  - repo: dotfiles
+    tier: lab
+    reason: Fixture row, set by hand to the eval's expected tier.
+    pinned: false
+    decided_by: human
+    decided_at: 2026-11-28
+  - repo: gini-tree-viz
+    tier: lab
+    reason: Fixture row, set by hand to the eval's expected tier.
+    pinned: false
+    decided_by: human
+    decided_at: 2026-11-28
+  - repo: ieee-cis-fraud
+    tier: flagship
+    reason: Fixture row, set by hand to the eval's expected tier.
+    pinned: true
+    decided_by: human
+    decided_at: 2026-11-28
+  - repo: mermaid-cli
+    tier: lab
+    reason: Fork of someone else's project.
+    pinned: false
+    decided_by: rule
+    decided_at: 2026-11-28
+  - repo: ollama-bench
+    tier: lab
+    reason: Fixture row, set by hand to the eval's expected tier.
+    pinned: false
+    decided_by: human
+    decided_at: 2026-11-28
+  - repo: paper-lineage
+    tier: flagship
+    reason: Fixture row, set by hand to the eval's expected tier.
+    pinned: true
+    decided_by: human
+    decided_at: 2026-11-28
+  - repo: roguelike-halfway
+    tier: lab
+    reason: Fixture row, set by hand to the eval's expected tier.
+    pinned: false
+    decided_by: human
+    decided_at: 2026-11-28
+  - repo: sankey-cli
+    tier: lab
+    reason: Fixture row, set by hand to the eval's expected tier.
+    pinned: false
+    decided_by: human
+    decided_at: 2026-11-28
+  - repo: voice-turn-timer
+    tier: lab
+    reason: Fixture row, set by hand to the eval's expected tier.
+    pinned: false
+    decided_by: human
+    decided_at: 2026-11-28

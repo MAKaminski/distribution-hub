@@ -1,0 +1,210 @@
+[
+  {
+    "name": "ieee-cis-fraud",
+    "description": "Gradient-boosted fraud model on the public IEEE-CIS set, with the latency and dollar math beside the score.",
+    "readme_head": "# ieee-cis-fraud\n\nFraud scoring on the public IEEE-CIS Kaggle dataset. Reports AUC, p95 scoring latency and cost per 1K scores. Includes a time-split holdout and a write-up.\n",
+    "languages": [
+      "Python"
+    ],
+    "stars": 23,
+    "pushed_at": "2026-11-12",
+    "fork": false,
+    "private": false,
+    "archived": false,
+    "topics": [],
+    "html_url": "https://github.com/example-owner/ieee-cis-fraud"
+  },
+  {
+    "name": "credit-agent-evals",
+    "description": "Golden, edge and must-refuse cases for LLM agents that work underwriting and collections queues. Public data only.",
+    "readme_head": "# credit-agent-evals\n\nAn eval harness for LLM agents in credit and collections. Golden, edge and must-refuse pairs, a schema validator, pass rates, TTFT and cost per case. Built on public and synthetic data.\n",
+    "languages": [
+      "Python"
+    ],
+    "stars": 31,
+    "pushed_at": "2026-11-20",
+    "fork": false,
+    "private": false,
+    "archived": false,
+    "topics": [],
+    "html_url": "https://github.com/example-owner/credit-agent-evals"
+  },
+  {
+    "name": "paper-lineage",
+    "description": "Traces which papers a result stands on and draws the citation path as a graph you can walk.",
+    "readme_head": "# paper-lineage\n\nGiven a paper, find the chain of prior work it depends on and render the lineage graph. CLI and web viewer, with tests and docs.\n",
+    "languages": [
+      "TypeScript"
+    ],
+    "stars": 12,
+    "pushed_at": "2026-10-30",
+    "fork": false,
+    "private": false,
+    "archived": false,
+    "topics": [],
+    "html_url": "https://github.com/example-owner/paper-lineage"
+  },
+  {
+    "name": "roguelike-halfway",
+    "description": "A roguelike that stops at floor 3. The map generator works.",
+    "readme_head": "# roguelike-halfway\n\nUnfinished. Dungeon generation and movement work; combat does not exist yet.\n",
+    "languages": [
+      "Rust"
+    ],
+    "stars": 4,
+    "pushed_at": "2026-08-02",
+    "fork": false,
+    "private": false,
+    "archived": false,
+    "topics": [],
+    "html_url": "https://github.com/example-owner/roguelike-halfway"
+  },
+  {
+    "name": "ollama-bench",
+    "description": "Tokens per second for local models at different context sizes.",
+    "readme_head": "# ollama-bench\n\nTokens per second for local models at different context sizes.\n",
+    "languages": [
+      "Python"
+    ],
+    "stars": 11,
+    "pushed_at": "2026-11-03",
+    "fork": false,
+    "private": false,
+    "archived": false,
+    "topics": [],
+    "html_url": "https://github.com/example-owner/ollama-bench"
+  },
+  {
+    "name": "sankey-cli",
+    "description": "Pipe in CSV edges, get a Sankey that checks conservation.",
+    "readme_head": "# sankey-cli\n\nPipe in CSV edges, get a Sankey that checks conservation.\n",
+    "languages": [
+      "TypeScript"
+    ],
+    "stars": 7,
+    "pushed_at": "2026-09-14",
+    "fork": false,
+    "private": false,
+    "archived": false,
+    "topics": [],
+    "html_url": "https://github.com/example-owner/sankey-cli"
+  },
+  {
+    "name": "voice-turn-timer",
+    "description": "Measures end of speech to first audio, hop by hop.",
+    "readme_head": "# voice-turn-timer\n\nMeasures end of speech to first audio, hop by hop.\n",
+    "languages": [
+      "TypeScript"
+    ],
+    "stars": 3,
+    "pushed_at": "2026-10-09",
+    "fork": false,
+    "private": false,
+    "archived": false,
+    "topics": [],
+    "html_url": "https://github.com/example-owner/voice-turn-timer"
+  },
+  {
+    "name": "gini-tree-viz",
+    "description": "Draws a CART tree with n, rate and dollars at stake on every node.",
+    "readme_head": "# gini-tree-viz\n\nDraws a CART tree with n, rate and dollars at stake on every node.\n",
+    "languages": [
+      "Python"
+    ],
+    "stars": 5,
+    "pushed_at": "2026-07-21",
+    "fork": false,
+    "private": false,
+    "archived": false,
+    "topics": [],
+    "html_url": "https://github.com/example-owner/gini-tree-viz"
+  },
+  {
+    "name": "dotfiles",
+    "description": "Shell, editor and git settings.",
+    "readme_head": "# dotfiles\n\nShell, editor and git settings.\n",
+    "languages": [
+      "Shell"
+    ],
+    "stars": 0,
+    "pushed_at": "2026-11-25",
+    "fork": false,
+    "private": false,
+    "archived": false,
+    "topics": [],
+    "html_url": "https://github.com/example-owner/dotfiles"
+  },
+  {
+    "name": "mermaid-cli",
+    "description": "Fork. Patched a render timeout.",
+    "readme_head": "# mermaid-cli\n\nFork. Patched a render timeout.\n",
+    "languages": [
+      "TypeScript"
+    ],
+    "stars": 0,
+    "pushed_at": "2026-05-11",
+    "fork": true,
+    "private": false,
+    "archived": false,
+    "topics": [],
+    "html_url": "https://github.com/example-owner/mermaid-cli"
+  },
+  {
+    "name": "astro-starter",
+    "description": "Fork. Kept for reference.",
+    "readme_head": "# astro-starter\n\nFork. Kept for reference.\n",
+    "languages": [
+      "TypeScript"
+    ],
+    "stars": 0,
+    "pushed_at": "2026-04-02",
+    "fork": true,
+    "private": false,
+    "archived": false,
+    "topics": [],
+    "html_url": "https://github.com/example-owner/astro-starter"
+  },
+  {
+    "name": "dealer-ops-pipeline",
+    "description": "Data pipeline built for a client engagement.",
+    "readme_head": "# dealer-ops-pipeline\n\nETL for a client engagement. Covered by NDA; contains internal data mappings.\n",
+    "languages": [
+      "Python"
+    ],
+    "stars": 0,
+    "pushed_at": "2026-06-18",
+    "fork": false,
+    "private": false,
+    "archived": false,
+    "topics": [],
+    "html_url": "https://github.com/example-owner/dealer-ops-pipeline"
+  },
+  {
+    "name": "household-ledger",
+    "description": "Personal bookkeeping scripts.",
+    "readme_head": "# household-ledger\n\nPersonal bookkeeping scripts.\n",
+    "languages": [
+      "Python"
+    ],
+    "stars": 0,
+    "pushed_at": "2026-11-01",
+    "fork": false,
+    "private": true,
+    "archived": false,
+    "topics": [],
+    "html_url": "https://github.com/example-owner/household-ledger"
+  },
+  {
+    "name": "ops-notes",
+    "description": "Working notes.",
+    "readme_head": "# ops-notes\n\nWorking notes.\n",
+    "languages": [],
+    "stars": 0,
+    "pushed_at": "2026-10-22",
+    "fork": false,
+    "private": true,
+    "archived": false,
+    "topics": [],
+    "html_url": "https://github.com/example-owner/ops-notes"
+  }
+]

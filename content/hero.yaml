@@ -1,0 +1,15 @@
+# The terminal in the home page hero. Each line: c = colour class (p prompt, d dim, g green, y gold, "" plain), t = text.
+# FIXTURE VALUES: these numbers are placeholders. Replace them with a real run and set fixture: false;
+# a production build is refused while fixture is true.
+fixture: true
+title: "eval run · sample"
+lines:
+  - { c: p, t: "$ eval run collections-agent --suite regulated" }
+  - { c: d, t: "loading 86 cases · public data only" }
+  - { c: "", t: "golden        48 / 50" }
+  - { c: "", t: "edge          22 / 24" }
+  - { c: "", t: "must-refuse   12 / 12" }
+  - { c: g, t: "pass rate     96%" }
+  - { c: g, t: "TTFT p95      410 ms" }
+  - { c: g, t: "cost          $0.004 per case" }
+  - { c: y, t: "✓ shipped with the math attached" }

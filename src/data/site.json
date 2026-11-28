@@ -1,0 +1,232 @@
+{
+  "source": "fixture",
+  "inventory_date": "2026-11-28",
+  "hero": {
+    "fixture": true,
+    "title": "eval run · sample",
+    "lines": [
+      {
+        "c": "p",
+        "t": "$ eval run collections-agent --suite regulated"
+      },
+      {
+        "c": "d",
+        "t": "loading 86 cases · public data only"
+      },
+      {
+        "c": "",
+        "t": "golden        48 / 50"
+      },
+      {
+        "c": "",
+        "t": "edge          22 / 24"
+      },
+      {
+        "c": "",
+        "t": "must-refuse   12 / 12"
+      },
+      {
+        "c": "g",
+        "t": "pass rate     96%"
+      },
+      {
+        "c": "g",
+        "t": "TTFT p95      410 ms"
+      },
+      {
+        "c": "g",
+        "t": "cost          $0.004 per case"
+      },
+      {
+        "c": "y",
+        "t": "✓ shipped with the math attached"
+      }
+    ]
+  },
+  "flagship": [
+    {
+      "name": "credit-agent-evals",
+      "title": "Evals for credit and collections agents",
+      "description": "Golden, edge and must-refuse cases for LLM agents that work underwriting and collections queues. Public data only.",
+      "language": "Python",
+      "pushed_at": "2026-11-20",
+      "stars": 31,
+      "fork": false,
+      "html_url": "https://github.com/example-owner/credit-agent-evals",
+      "metrics": [
+        {
+          "label": "pass rate",
+          "value": "96%"
+        },
+        {
+          "label": "TTFT p95",
+          "value": "410 ms"
+        },
+        {
+          "label": "$/case",
+          "value": "$0.004"
+        }
+      ]
+    },
+    {
+      "name": "ieee-cis-fraud",
+      "title": "Fraud scoring on IEEE-CIS",
+      "description": "Gradient-boosted fraud model on the public IEEE-CIS set, with the latency and dollar math beside the score.",
+      "language": "Python",
+      "pushed_at": "2026-11-12",
+      "stars": 23,
+      "fork": false,
+      "html_url": "https://github.com/example-owner/ieee-cis-fraud",
+      "metrics": [
+        {
+          "label": "AUC",
+          "value": "0.94"
+        },
+        {
+          "label": "p95",
+          "value": "38 ms"
+        },
+        {
+          "label": "$/1K scores",
+          "value": "$0.02"
+        }
+      ]
+    },
+    {
+      "name": "paper-lineage",
+      "title": "Paper lineage",
+      "description": "Traces which papers a result stands on and draws the citation path as a graph you can walk.",
+      "language": "TypeScript",
+      "pushed_at": "2026-10-30",
+      "stars": 12,
+      "fork": false,
+      "html_url": "https://github.com/example-owner/paper-lineage",
+      "metrics": [
+        {
+          "label": "papers",
+          "value": "1,240"
+        },
+        {
+          "label": "query p95",
+          "value": "85 ms"
+        },
+        {
+          "label": "run cost",
+          "value": "$0"
+        }
+      ]
+    }
+  ],
+  "lab": [
+    {
+      "name": "dotfiles",
+      "title": "dotfiles",
+      "description": "Shell, editor and git settings.",
+      "language": "Shell",
+      "pushed_at": "2026-11-25",
+      "stars": 0,
+      "fork": false,
+      "html_url": "https://github.com/example-owner/dotfiles",
+      "metrics": []
+    },
+    {
+      "name": "ollama-bench",
+      "title": "ollama-bench",
+      "description": "Tokens per second for local models at different context sizes.",
+      "language": "Python",
+      "pushed_at": "2026-11-03",
+      "stars": 11,
+      "fork": false,
+      "html_url": "https://github.com/example-owner/ollama-bench",
+      "metrics": []
+    },
+    {
+      "name": "voice-turn-timer",
+      "title": "voice-turn-timer",
+      "description": "Measures end of speech to first audio, hop by hop.",
+      "language": "TypeScript",
+      "pushed_at": "2026-10-09",
+      "stars": 3,
+      "fork": false,
+      "html_url": "https://github.com/example-owner/voice-turn-timer",
+      "metrics": []
+    },
+    {
+      "name": "sankey-cli",
+      "title": "sankey-cli",
+      "description": "Pipe in CSV edges, get a Sankey that checks conservation.",
+      "language": "TypeScript",
+      "pushed_at": "2026-09-14",
+      "stars": 7,
+      "fork": false,
+      "html_url": "https://github.com/example-owner/sankey-cli",
+      "metrics": []
+    },
+    {
+      "name": "roguelike-halfway",
+      "title": "roguelike-halfway",
+      "description": "A roguelike that stops at floor 3. The map generator works.",
+      "language": "Rust",
+      "pushed_at": "2026-08-02",
+      "stars": 4,
+      "fork": false,
+      "html_url": "https://github.com/example-owner/roguelike-halfway",
+      "metrics": []
+    },
+    {
+      "name": "gini-tree-viz",
+      "title": "gini-tree-viz",
+      "description": "Draws a CART tree with n, rate and dollars at stake on every node.",
+      "language": "Python",
+      "pushed_at": "2026-07-21",
+      "stars": 5,
+      "fork": false,
+      "html_url": "https://github.com/example-owner/gini-tree-viz",
+      "metrics": []
+    },
+    {
+      "name": "mermaid-cli",
+      "title": "mermaid-cli",
+      "description": "Fork. Patched a render timeout.",
+      "language": "TypeScript",
+      "pushed_at": "2026-05-11",
+      "stars": 0,
+      "fork": true,
+      "html_url": "https://github.com/example-owner/mermaid-cli",
+      "metrics": []
+    },
+    {
+      "name": "astro-starter",
+      "title": "astro-starter",
+      "description": "Fork. Kept for reference.",
+      "language": "TypeScript",
+      "pushed_at": "2026-04-02",
+      "stars": 0,
+      "fork": true,
+      "html_url": "https://github.com/example-owner/astro-starter",
+      "metrics": []
+    }
+  ],
+  "posts": [
+    {
+      "slug": "2026-11-21-first-eval-set",
+      "title": "Built an eval set for a collections agent. Here is what broke first.",
+      "date": "2026-11-21",
+      "tags": [
+        "evals",
+        "agents"
+      ],
+      "repo": "credit-agent-evals"
+    },
+    {
+      "slug": "2026-11-07-p95-cost",
+      "title": "What a 38 ms p95 costs, line by line",
+      "date": "2026-11-07",
+      "tags": [
+        "latency",
+        "cost"
+      ],
+      "repo": "ieee-cis-fraud"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+# The one command registry. CLI commands, --help, the site's command palette and the
+# ARCHITECTURE.md command table are all generated from this file.
+# Grammar: dist <noun> <verb> [flags]. Every command also takes --help and --json.
+tool: dist
+exit_codes: { 0: ok, 1: "user error or guard finding", 2: "upstream or missing configuration" }
+commands:
+  - id: repos.list
+    summary: Inventory every repo the signed-in GitHub account owns, with metadata.
+    flags:
+      - { name: source, type: string, choices: [github, fixture], default: github, help: "github = live via gh; fixture = fixtures/repos.json" }
+    returns: "Repo[]"
+    calls: "gh api graphql (query only)"
+    process: MW.github.repos.list
+    rung: MVP
+    readonly: true
+    surfaces: [cli, palette]
+  - id: repos.classify
+    summary: Propose a tier per repo, with a reason. Rules first, a model only for what is left.
+    flags:
+      - { name: source, type: string, choices: [github, fixture], default: github, help: "where the inventory comes from" }
+      - { name: engine, type: string, choices: [auto, ollama, haiku, rules], default: auto, help: "auto = Ollama if running, else Haiku, else stop" }
+      - { name: write, type: boolean, help: "merge proposals into tiers.yaml (rows decided by a human are kept)" }
+    returns: "{ rows: TierRow[], unclassified: string[] }"
+    calls: "Ollama /api/chat or Anthropic /v1/messages"
+    process: AI.repo.classify
+    rung: MVP
+    readonly: false
+    surfaces: [cli]
+  - id: repos.apply
+    summary: Show the plan to pin, move or hide repos. Changes nothing without --yes.
+    flags:
+      - { name: source, type: string, choices: [github, fixture], default: github, help: "where the inventory comes from" }
+      - { name: dry-run, type: boolean, help: "print the plan only (the default)" }
+      - { name: "yes", type: boolean, help: "apply the plan (rung E1; refused in the MVP)" }
+      - { name: mode, type: string, choices: [org, topic], default: org, help: "lab repos: transfer to the org, or add a 'lab' topic" }
+      - { name: org, type: string, default: kaminski-labs, help: "target org for --mode org" }
+    returns: "PlanRow[]"
+    calls: "none in MVP; gh api writes in E1"
+    process: MW.github.repos.apply
+    rung: "MVP (dry run) / E1 (--yes)"
+    readonly: true
+    surfaces: [cli]
+  - id: site.build
+    summary: Generate the site's data files from tiers.yaml, the inventory and writing/.
+    flags:
+      - { name: source, type: string, choices: [github, fixture], default: github, help: "where the inventory comes from" }
+    returns: "SiteData"
+    calls: "none"
+    process: BE.site.build
+    rung: MVP
+    readonly: false
+    surfaces: [cli]
+  - id: profile.build
+    summary: Write the profile README draft to profile/README.md from tiers.yaml.
+    flags: []
+    returns: "{ path: string, flagship: number }"
+    calls: "none"
+    process: BE.profile.build
+    rung: MVP
+    readonly: false
+    surfaces: [cli]
+  - id: post.draft
+    summary: Draft a post of 200 words or fewer from a repo's README and recent commits.
+    flags:
+      - { name: repo, type: string, help: "repo name" }
+    returns: "Draft"
+    calls: "Ollama or Haiku"
+    process: AI.post.draft
+    rung: E2
+    readonly: false
+    surfaces: [cli]
+  - id: guard.check
+    summary: Scan files, and with --git the commit history, for denylisted names.
+    args: "[paths...]"
+    flags:
+      - { name: git, type: boolean, help: "also scan commit messages, author names and ref names" }
+    returns: "{ scanned: number, findings: Finding[] }"
+    calls: "none"
+    process: IN.guard.check
+    rung: MVP
+    readonly: true
+    surfaces: [cli, palette]
+  - id: docs.build
+    summary: Regenerate the generated blocks of ARCHITECTURE.md from the two registries.
+    flags:
+      - { name: check, type: boolean, help: "write nothing; exit 1 if the document has drifted" }
+    returns: "{ changed: string[] }"
+    calls: "none"
+    process: IN.docs.build
+    rung: MVP
+    readonly: false
+    surfaces: [cli]
+# Palette-only navigation entries (no CLI twin; they open a route).
+palette_nav:
+  - { label: "Go to Work", route: "/" }
+  - { label: "Go to Lab", route: "/lab" }
+  - { label: "Go to Writing", route: "/writing" }
+  - { label: "Go to About", route: "/about" }

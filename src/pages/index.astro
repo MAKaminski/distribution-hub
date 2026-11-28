@@ -1,0 +1,59 @@
+---
+import Shell from "../layouts/Shell.astro";
+import { site, POSITIONING_LEAD } from "../lib/site";
+const posts = site.posts.slice(0, 3);
+const path = [
+  ["Liquidity management", "transactions and cash positions"],
+  ["Underwriting", "who gets credit, at what price"],
+  ["Collections", "queues, contact strategy, cures"],
+  ["Servicing", "the long tail of every loan"],
+  ["LLM agents", "in production, with evals"],
+];
+---
+<Shell title="Michael Kaminski" current="work">
+  <div class="hero-band">
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <div class="wrap"><div class="hero">
+      <div>
+        <span class="label gold">{POSITIONING_LEAD}</span>
+        <h1>Ships LLM agents inside regulated lending operations, with the <em>evals, latency and token-cost math</em> to prove it.</h1>
+        <p class="sub"><b>20+ years</b> in liquidity management, underwriting, collections and servicing.</p>
+        <div class="cta"><a class="btn pri" href="#flagship">See the flagship work</a><a class="btn sec" href="/lab">Open the lab</a></div>
+      </div>
+      {site.hero.lines.length > 0 && (
+        <div class="term" aria-label={site.hero.title}>
+          <div class="bar mono"><i></i><i></i><i></i><span>{site.hero.title}</span></div>
+          <pre id="term" set:html={site.hero.lines.map((l) => `<span class="${l.c}">${l.t.replace(/[&<>]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[ch])}</span>`).join("\n")} />
+        </div>)}
+    </div></div>
+  </div>
+  <div class="wrap">
+    <section>
+      <div class="sec-head"><h2><span class="gold">20+ years</span> from the money side to the model side</h2><span class="label">same job each time: move money safely, then prove it</span></div>
+      <div class="path">{path.map(([name, note]) => <div><b>{name}</b><span>{note}</span></div>)}</div>
+    </section>
+    <section id="flagship">
+      <div class="sec-head"><h2>Flagship work</h2><span class="label">score · latency · cost on every card</span></div>
+      {site.flagship.length === 0
+        ? <div class="state"><b>No flagship work listed yet.</b>It will appear here soon.</div>
+        : <div class="flag">{site.flagship.map((f) => (
+            <article class="card">
+              <span class="label">{f.language} · updated {f.pushed_at}</span>
+              <h3>{f.title}</h3>
+              <p>{f.description}</p>
+              {f.metrics.length > 0 && <div class="metrics">{f.metrics.map((m) => <div><span class="label">{m.label}</span><b>{m.value}</b></div>)}</div>}
+              <div class="foot mono"><span>{f.name}</span><a href={f.html_url}>Read the code →</a></div>
+            </article>))}</div>}
+    </section>
+    <section>
+      <div class="sec-head"><h2>Latest writing</h2><a class="mono" href="/writing">All writing →</a></div>
+      {posts.length === 0
+        ? <div class="state"><b>Nothing written yet.</b>Posts will appear here.</div>
+        : <ul class="posts">{posts.map((p) => <li><time class="mono" datetime={p.date}>{p.date}</time><a href={`/writing/${p.slug}`}>{p.title}</a></li>)}</ul>}
+    </section>
+    <section style="border:0">
+      <div class="sec-head"><h2>Experiments</h2><a class="mono" href="/lab">{site.lab.length} in the lab →</a></div>
+      <p style="color:var(--muted);max-width:65ch;margin:0">Smaller things built to learn something. They live on their own page so the work above stays easy to find.</p>
+    </section>
+  </div>
+</Shell>

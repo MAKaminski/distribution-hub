@@ -1,0 +1,92 @@
+[
+  {
+    "label": "Go to Work",
+    "hint": "/",
+    "href": "/"
+  },
+  {
+    "label": "Go to Lab",
+    "hint": "/lab",
+    "href": "/lab"
+  },
+  {
+    "label": "Go to Writing",
+    "hint": "/writing",
+    "href": "/writing"
+  },
+  {
+    "label": "Go to About",
+    "hint": "/about",
+    "href": "/about"
+  },
+  {
+    "label": "repos list · flagship",
+    "hint": "3 repos",
+    "href": "/#flagship"
+  },
+  {
+    "label": "repos list · lab",
+    "hint": "8 repos",
+    "href": "/lab"
+  },
+  {
+    "label": "guard check",
+    "hint": "passed at build",
+    "href": null
+  },
+  {
+    "label": "open credit-agent-evals",
+    "hint": "Python",
+    "href": "https://github.com/example-owner/credit-agent-evals"
+  },
+  {
+    "label": "open ieee-cis-fraud",
+    "hint": "Python",
+    "href": "https://github.com/example-owner/ieee-cis-fraud"
+  },
+  {
+    "label": "open paper-lineage",
+    "hint": "TypeScript",
+    "href": "https://github.com/example-owner/paper-lineage"
+  },
+  {
+    "label": "open dotfiles",
+    "hint": "Shell",
+    "href": "https://github.com/example-owner/dotfiles"
+  },
+  {
+    "label": "open ollama-bench",
+    "hint": "Python",
+    "href": "https://github.com/example-owner/ollama-bench"
+  },
+  {
+    "label": "open voice-turn-timer",
+    "hint": "TypeScript",
+    "href": "https://github.com/example-owner/voice-turn-timer"
+  },
+  {
+    "label": "open sankey-cli",
+    "hint": "TypeScript",
+    "href": "https://github.com/example-owner/sankey-cli"
+  },
+  {
+    "label": "open roguelike-halfway",
+    "hint": "Rust",
+    "href": "https://github.com/example-owner/roguelike-halfway"
+  },
+  {
+    "label": "open gini-tree-viz",
+    "hint": "Python",
+    "href": "https://github.com/example-owner/gini-tree-viz"
+  },
+  {
+    "label": "open mermaid-cli",
+    "hint": "TypeScript",
+    "href": "https://github.com/example-owner/mermaid-cli"
+  },
+  {
+    "label": "open astro-starter",
+    "hint": "TypeScript",
+    "href": "https://github.com/example-owner/astro-starter"
+  }
+]

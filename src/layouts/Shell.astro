@@ -1,0 +1,99 @@
+---
+import "../styles/site.css";
+import { site, palette } from "../lib/site";
+interface Props { title: string; current?: string }
+const { title, current } = Astro.props;
+const nav = [["Work", "/", "work"], ["Lab", "/lab", "lab"], ["Writing", "/writing", "writing"], ["About", "/about", "about"]];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content="LLM agents in regulated lending operations, with the evals, latency and token-cost math." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@500;700;800&display=swap" />
+  </head>
+  <body>
+    {site.source === "fixture" && <div class="banner"><div class="wrap">Preview on fixture data. The repos and numbers below are placeholders.</div></div>}
+    <header class="nav"><div class="wrap">
+      <a class="brand" href="/">Michael Kaminski</a>
+      {nav.map(([label, href, key]) => <a class="l" href={href} aria-current={current === key ? "page" : undefined}>{label}</a>)}
+      <button class="kbd mono" id="kbd" aria-label="Open command palette">⌘K</button>
+    </div></header>
+    <main><slot /></main>
+    <footer><div class="wrap mono">
+      <span>guard check: <span class="ok">pass</span> · inventory {site.inventory_date}</span>
+      <span>static site</span>
+    </div></footer>
+    <div class="scrim" id="scrim" hidden>
+      <div class="pal" role="dialog" aria-label="Command palette">
+        <input id="q" placeholder="Type a command or repo…" autocomplete="off" aria-label="Command" />
+        <ul id="results" role="listbox"></ul>
+      </div>
+    </div>
+    <script type="application/json" id="palette-data" set:html={JSON.stringify(palette)} />
+    <script is:inline>
+      // Hero effects: the drifting point field and the typed terminal. Both hold still for reduced motion.
+      (() => {
+        const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const c = document.getElementById("fx");
+        if (c) {
+          const g = c.getContext("2d"), band = c.parentElement, cols = ["39,224,255", "255,63,164", "61,255,139", "242,207,122"];
+          let W, H, pts, raf;
+          const size = () => { W = c.width = band.clientWidth; H = c.height = band.clientHeight;
+            pts = Array.from({ length: Math.min(70, Math.round(W / 22)) }, (_, i) => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, c: cols[i % 4] })); };
+          const draw = () => { g.clearRect(0, 0, W, H);
+            for (const p of pts) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; }
+            for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) { const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+              if (d < 130) { g.strokeStyle = `rgba(${a.c},${(1 - d / 130) * .22})`; g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke(); } }
+            for (const p of pts) { g.fillStyle = `rgba(${p.c},.75)`; g.beginPath(); g.arc(p.x, p.y, 1.6, 0, 6.3); g.fill(); }
+            if (!still) raf = requestAnimationFrame(draw); };
+          size(); draw();
+          addEventListener("resize", () => { cancelAnimationFrame(raf); size(); draw(); });
+        }
+        const term = document.getElementById("term");
+        if (term && !still) {
+          const lines = [...term.querySelectorAll("span")].map((s) => s.outerHTML);
+          let n = 0;
+          const step = () => { n++; term.innerHTML = lines.slice(0, n).join("\n") + (n < lines.length ? '\n<i class="cursor"></i>' : ' <i class="cursor"></i>');
+            setTimeout(n < lines.length ? step : () => { n = 0; step(); }, n < lines.length ? (n < 2 ? 700 : 380) : 6000); };
+          step();
+        }
+      })();
+    </script>
+    <script is:inline>
+      (() => {
+        const $ = (s) => document.querySelector(s);
+        const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+        let cmds = [], sel = 0, items = [];
+        try { cmds = JSON.parse($("#palette-data").textContent); } catch { cmds = null; }
+        const scrim = $("#scrim"), q = $("#q"), out = $("#results");
+        const list = () => {
+          if (!cmds) { out.innerHTML = '<li><span class="mono">The command list did not load. Reload the page.</span><span></span></li>'; return; }
+          const s = q.value.toLowerCase();
+          items = cmds.filter((c) => c.label.toLowerCase().includes(s));
+          sel = Math.min(sel, Math.max(items.length - 1, 0));
+          out.innerHTML = items.length
+            ? items.map((c, i) => `<li role="option" data-i="${i}" aria-selected="${i === sel}"><span class="mono">${esc(c.label)}</span><span class="mono">${esc(c.hint)}</span></li>`).join("")
+            : '<li><span class="mono">No command matches. Try "lab" or a repo name.</span><span></span></li>';
+        };
+        const open = () => { scrim.hidden = false; q.value = ""; sel = 0; list(); q.focus(); };
+        const close = () => { scrim.hidden = true; };
+        const run = (i) => { const c = items[i]; if (!c) return; close(); if (c.href) location.href = c.href; };
+        $("#kbd").addEventListener("click", open);
+        q.addEventListener("input", () => { sel = 0; list(); });
+        scrim.addEventListener("click", (e) => { if (e.target === scrim) close(); const li = e.target.closest("li[data-i]"); if (li) run(+li.dataset.i); });
+        addEventListener("keydown", (e) => {
+          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); scrim.hidden ? open() : close(); return; }
+          if (scrim.hidden) return;
+          if (e.key === "Escape") close();
+          if (e.key === "ArrowDown") { e.preventDefault(); sel = Math.min(sel + 1, items.length - 1); list(); }
+          if (e.key === "ArrowUp") { e.preventDefault(); sel = Math.max(sel - 1, 0); list(); }
+          if (e.key === "Enter") run(sel);
+        });
+      })();
+    </script>
+  </body>
+</html>
