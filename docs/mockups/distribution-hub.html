@@ -133,6 +133,42 @@ h2{font:700 1.5rem/1.2 var(--display);margin:0;text-wrap:balance}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--c,var(--muted));box-shadow:0 0 8px var(--c,transparent)}
 .tag{color:var(--pink)}
 
+/* writing */
+.wlist{display:grid;gap:16px}
+.wrow{display:grid;grid-template-columns:8rem minmax(0,1fr) auto;gap:8px 28px;align-items:start;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:22px 24px;text-decoration:none;transition:border-color .15s,box-shadow .15s}
+.wrow:hover{border-color:var(--pink);box-shadow:0 0 26px color-mix(in srgb,var(--pink) 22%,transparent)}
+.wrow time{color:var(--gold)}
+.wrow h3{font:700 1.2rem/1.3 var(--display);margin:0 0 6px;text-wrap:balance}
+.wrow p{margin:0;color:var(--muted);max-width:70ch}
+.wrow .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pill{font-family:var(--mono);font-size:.75rem;border:1px solid var(--rule);border-radius:999px;padding:2px 10px;color:var(--muted)}
+.wrow .about{color:var(--blue);white-space:nowrap}
+@media(max-width:760px){.wrow{grid-template-columns:1fr}}
+.article{display:grid;gap:40px;padding-block:48px}
+@media(min-width:1000px){.article{grid-template-columns:minmax(0,1fr) 340px;align-items:start}}
+.prose{max-width:68ch;font-size:1.0625rem;line-height:1.7}
+.prose h1{font:800 clamp(1.8rem,3.2vw,2.9rem)/1.1 var(--display);letter-spacing:-.02em;text-wrap:balance;margin:10px 0 18px}
+.prose h2{margin:36px 0 10px}
+.prose p{margin:0 0 18px;color:color-mix(in srgb,var(--ink) 88%,var(--muted))}
+.prose .lede{font-size:1.2rem;color:var(--ink)}
+.prose pre{background:#0c0d11;border:1px solid var(--rule);border-left:2px solid var(--green);border-radius:8px;padding:16px;overflow-x:auto;font:0.8125rem/1.7 var(--mono);margin:0 0 18px}
+.prose blockquote{margin:28px 0;padding:18px 22px;border-radius:10px;background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--neon) border-box;border:1px solid transparent;font:700 1.25rem/1.35 var(--display)}
+.side{display:grid;gap:16px;position:sticky;top:24px}
+.side .card h3{font-size:1.05rem}
+.kv{margin:0;display:grid}
+.kv div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--rule)}
+.kv div:last-child{border:0}
+.kv dt{color:var(--muted)} .kv dd{margin:0;text-align:right}
+.pager{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--rule);margin-top:36px;padding-top:20px}
+.pager a{color:var(--blue);text-decoration:none}
+/* about */
+.tiles{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.tile{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:22px;border-top:2px solid var(--c,var(--blue))}
+.tile b{display:block;font:700 1.1rem var(--display);margin-bottom:6px}
+.tile span{color:var(--muted)}
+.contact{display:flex;flex-wrap:wrap;gap:12px}
+.todo{color:var(--gold);font-family:var(--mono);font-size:.75rem}
+
 /* states */
 .state{border:1px dashed var(--rule);border-radius:10px;padding:40px 24px;text-align:center;color:var(--muted);background:var(--surface)}
 .state b{display:block;color:var(--ink);font:700 1.125rem var(--display);margin-bottom:6px}
@@ -157,7 +193,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <div class="rig" role="region" aria-label="Mockup controls (not part of the site)">
   <div class="wrap">
     <span>MOCKUP · fixture data · every number is a placeholder</span>
-    <span class="grp">route <button id="r-home" data-route="home">/</button><button id="r-lab" data-route="lab">/lab</button></span>
+    <span class="grp">route <button id="r-home" data-route="home">/</button><button id="r-lab" data-route="lab">/lab</button><button data-route="writing">/writing</button><button data-route="post">/writing/[slug]</button><button data-route="about">/about</button></span>
     <span class="grp">state <button id="s-ready" data-state="ready">ready</button><button id="s-empty" data-state="empty">empty</button><button id="s-loading" data-state="loading">loading</button><button id="s-error" data-state="error">error</button></span>
     <span class="grp"><button id="open-pal">open ⌘K</button></span>
   </div>
@@ -167,8 +203,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <a class="brand" href="#home">Michael Kaminski</a>
   <a class="l" href="#home" data-nav="home">Work</a>
   <a class="l" href="#lab" data-nav="lab">Lab</a>
-  <a class="l" href="#home">Writing</a>
-  <a class="l" href="#home">About</a>
+  <a class="l" href="#writing" data-nav="writing">Writing</a>
+  <a class="l" href="#about" data-nav="about">About</a>
   <button class="kbd mono" id="kbd" aria-label="Open command palette">⌘K</button>
 </div></header>
 
@@ -201,8 +237,19 @@ const LAB=[
  {name:"dotfiles",desc:"Shell, editor and git settings.",lang:"Shell",pushed:"2026-11-25",stars:0},
  {name:"mermaid-cli",desc:"Fork. Patched a render timeout.",lang:"TypeScript",pushed:"2026-05-11",stars:0,fork:true},
  {name:"astro-starter",desc:"Fork. Kept for reference.",lang:"TypeScript",pushed:"2026-04-02",stars:0,fork:true}];
+const POSTX=[
+ {date:"2026-11-21",title:"Built an eval set for a collections agent. Here is what broke first.",sum:"The must-refuse cases failed before the golden ones did. What that says about where to spend the first week.",tags:["evals","agents"],repo:"credit-agent-evals"},
+ {date:"2026-11-07",title:"What a 38 ms p95 costs, line by line",sum:"A latency budget for a fraud score, hop by hop, with the dollar figure each hop adds per thousand calls.",tags:["latency","cost"],repo:"ieee-cis-fraud"},
+ {date:"2026-10-18",title:"Routing work to the cheapest model that can do it",sum:"Rules first, a local model second, an API call last. The ladder and the numbers behind it.",tags:["cost","routing"],repo:null}];
+let tag="All";
+const PATHHTML=`<div class="path">
+    <div><b>Liquidity management</b><span>transactions and cash positions</span></div>
+    <div><b>Underwriting</b><span>who gets credit, at what price</span></div>
+    <div><b>Collections</b><span>queues, contact strategy, cures</span></div>
+    <div><b>Servicing</b><span>the long tail of every loan</span></div>
+    <div><b>LLM agents</b><span>in production, with evals</span></div></div>`;
 const LANGC={Python:"var(--blue)",TypeScript:"var(--pink)",Rust:"var(--gold)",Shell:"var(--green)"};
-const CMDS=[["Go to Work","/","#home"],["Go to Lab","/lab","#lab"],["repos list · flagship","3 repos","#home"],["repos list · lab","8 repos","#lab"],["guard check","pass · 0 findings · 2026-11-28",null]];
+const CMDS=[["Go to Work","/","#home"],["Go to Lab","/lab","#lab"],["Go to Writing","/writing","#writing"],["Go to About","/about","#about"],["repos list · flagship","3 repos","#home"],["repos list · lab","8 repos","#lab"],["guard check","pass · 0 findings · 2026-11-28",null]];
 const TERM=[["p","$ eval run collections-agent --suite regulated"],["d","loading 86 cases · public data only"],["","golden        48 / 50"],["","edge          22 / 24"],["","must-refuse   12 / 12"],["g","pass rate     96%"],["g","TTFT p95      410 ms"],["g","cost          $0.004 per case"],["y","✓ shipped with the math attached"]];
 let route="home",state="ready",lang="All",termTimer=null,raf=null;
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -224,7 +271,7 @@ function home(){
  const posts= state==="loading"?`<ul class="posts">${'<li><div class="sk"></div><div class="sk" style="width:70%"></div></li>'.repeat(3)}</ul>`
   : state==="error"?errBox
   : state==="empty"?`<div class="state"><b>Nothing written yet.</b>Posts appear here when a file lands in <code>writing/</code>.</div>`
-  : `<ul class="posts">${POSTS.map(([d,t])=>`<li><time class="mono" datetime="${d}">${d}</time><a href="#home">${esc(t)}</a></li>`).join("")}</ul>`;
+  : `<ul class="posts">${POSTS.map(([d,t])=>`<li><time class="mono" datetime="${d}">${d}</time><a href="#post">${esc(t)}</a></li>`).join("")}</ul>`;
  return `<div class="hero-band"><canvas id="fx" aria-hidden="true"></canvas><div class="wrap"><div class="hero">
    <div><span class="label gold">Product and engineering leader</span>
     <h1>Ships LLM agents inside regulated lending operations, with the <em>evals, latency and token-cost math</em> to prove it.</h1>
@@ -241,7 +288,7 @@ function home(){
     <div><b>Servicing</b><span>the long tail of every loan</span></div>
     <div><b>LLM agents</b><span>in production, with evals</span></div></div></section>
   <section id="flagship"><div class="sec-head"><h2>Flagship work</h2><span class="label">score · latency · cost on every card</span></div>${flag}</section>
-  <section><div class="sec-head"><h2>Latest writing</h2><a class="mono" href="#home">All writing →</a></div>${posts}</section>
+  <section><div class="sec-head"><h2>Latest writing</h2><a class="mono" href="#writing">All writing →</a></div>${posts}</section>
   <section style="border:0"><div class="sec-head"><h2>Experiments</h2><a class="mono" href="#lab">${LAB.length} in the lab →</a></div>
    <p style="color:var(--muted);max-width:65ch;margin:0">Smaller things built to learn something. They live on their own page so the work above stays easy to find.</p></section></div>`;
 }
@@ -263,6 +310,80 @@ function lab(){
   <div class="wrap"><section style="border:0"><div class="sec-head"><div class="chips" role="group" aria-label="Filter by language">${langs.map(l=>`<button class="chip" data-lang="${esc(l)}" aria-pressed="${l===lang}">${esc(l)}</button>`).join("")}</div>
    <span class="label">${state==="ready"?rows.length+" shown":""}</span></div>${body}</section></div>`;
 }
+function writing(){
+ const tags=["All",...new Set(POSTX.flatMap(p=>p.tags))];
+ const rows=POSTX.filter(p=>tag==="All"||p.tags.includes(tag));
+ const body= state==="loading"?`<div class="wlist">${'<div class="wrow"><div class="sk"></div><div><div class="sk" style="width:70%;height:20px"></div><div class="sk" style="margin-top:10px"></div></div><div class="sk" style="width:90px"></div></div>'.repeat(3)}</div>`
+  : state==="error"?errBox
+  : state==="empty"?`<div class="state"><b>Nothing written yet.</b>Posts appear here when a file lands in <code>writing/</code>.</div>`
+  : rows.length?`<div class="wlist">${rows.map(p=>`<a class="wrow" href="#post"><time class="mono" datetime="${p.date}">${p.date}</time>
+      <div><h3>${esc(p.title)}</h3><p>${esc(p.sum)}</p><div class="tags">${p.tags.map(x=>`<span class="pill">${esc(x)}</span>`).join("")}</div></div>
+      <span class="about mono">${p.repo?esc(p.repo)+" →":""}</span></a>`).join("")}</div>`
+  : `<div class="state"><b>No posts tagged ${esc(tag)}.</b>Pick another tag.</div>`;
+ return `<div class="hero-band"><canvas id="fx" aria-hidden="true"></canvas><div class="wrap"><div class="hero" style="padding-block:56px 40px"><div><span class="label gold">Writing</span>
+   <h1>Built X. <em>Here is what I learned.</em></h1><p class="sub">Short posts, one per experiment. Every number comes from the repo it links to.</p></div>
+   <div class="term"><div class="bar mono"><i></i><i></i><i></i><span>writing · status</span></div><pre><span class="p">$ ls writing/</span>
+<span class="g">${POSTX.length} posts</span> · latest ${POSTX[0].date}
+<span class="d">length: 200 words or fewer</span>
+<span class="y">drafted by a tool, edited and posted by hand</span></pre></div></div></div></div>
+  <div class="wrap"><section style="border:0"><div class="sec-head"><div class="chips" role="group" aria-label="Filter by tag">${tags.map(x=>`<button class="chip" data-tag="${esc(x)}" aria-pressed="${x===tag}">${esc(x)}</button>`).join("")}</div>
+   <span class="label">${state==="ready"?rows.length+" shown":""}</span></div>${body}</section></div>`;
+}
+function post(){
+ const p=POSTX[1], f=FLAG.find(x=>x.name===p.repo);
+ if(state==="error"||state==="empty")return `<div class="wrap"><div style="padding-block:72px"><div class="state ${state==="error"?"err":""}"><b>${state==="error"?"This post did not load.":"That post does not exist."}</b>${state==="error"?"Reload the page. If it keeps failing, the build is missing this file.":"It may have been renamed."} <a href="#writing" style="color:var(--blue)">See all writing</a>.</div></div></div>`;
+ if(state==="loading")return `<div class="wrap"><div class="article"><div class="prose"><div class="sk" style="width:30%"></div><div class="sk" style="height:44px;margin:16px 0"></div>${'<div class="sk" style="margin:12px 0"></div>'.repeat(7)}</div><div class="side"><div class="card"><div class="sk" style="width:60%"></div><div class="sk" style="height:80px"></div></div></div></div></div>`;
+ return `<div class="wrap"><div class="article">
+  <article class="prose"><span class="label"><span class="gold">${p.date}</span> · ${p.tags.join(" · ")} · 180 words</span>
+   <h1>${esc(p.title)}</h1>
+   <p class="lede">A fraud score is only useful if it comes back before the payment page gives up. Here is where the 38 milliseconds go, and what each one costs.</p>
+   <p>The budget has four hops: feature lookup, model inference, the rules that wrap the score, and the network. They run in sequence, so they add.</p>
+   <pre><span style="color:var(--muted)"># p95, milliseconds</span>
+feature lookup     <span style="color:var(--green)">11</span>
+model inference    <span style="color:var(--green)">17</span>
+rules and logging   <span style="color:var(--green)">4</span>
+network             <span style="color:var(--green)">6</span>
+<span style="color:var(--gold)">total              38</span></pre>
+   <blockquote>The model was never the slow part. The feature lookup was.</blockquote>
+   <h2>What I would do differently</h2>
+   <p>Measure the lookup first. I spent two evenings shrinking a model that was already inside its budget.</p>
+   <p class="mono" style="color:var(--muted)">Placeholder text and numbers. A real post replaces this.</p>
+   <div class="pager mono"><a href="#post">← Routing work to the cheapest model</a><a href="#post">Built an eval set for a collections agent →</a></div>
+  </article>
+  <aside class="side">
+   <div class="card"><span class="label">The repo this is about</span><h3>${esc(f.title)}</h3><p>${esc(f.desc)}</p>
+    <div class="metrics">${f.m.map(([k,v])=>`<div><span class="label">${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>
+    <div class="foot mono"><span>${esc(f.name)}</span><a href="${gh(f.name)}">Read the code →</a></div></div>
+   <div class="tile" style="--c:var(--pink)"><b>More like this</b><span class="mono"><a href="#writing" style="color:var(--blue)">All writing →</a></span></div>
+  </aside></div></div>`;
+}
+function about(){
+ return `<div class="hero-band"><canvas id="fx" aria-hidden="true"></canvas><div class="wrap"><div class="hero"><div><span class="label gold">About</span>
+   <h1>I put LLM agents to work in lending, and I <em>bring the receipts</em>.</h1>
+   <p class="sub"><b>20+ years</b> in liquidity management, underwriting, collections and servicing. Product and engineering leader.</p>
+   <div class="cta"><a class="btn pri" href="#flagship">See the flagship work</a><a class="btn sec" href="#writing">Read the writing</a></div></div>
+   <div class="term"><div class="bar mono"><i></i><i></i><i></i><span>whoami</span></div><pre><span class="p">$ whoami --verbose</span>
+role      product and engineering leader
+domain    <span class="g">regulated lending operations</span>
+ships     LLM agents, with evals
+proves    <span class="g">pass rate · p95 ms · $ per call</span>
+data      public datasets only on this site
+<span class="y">open to: AI labs · AI-focused credit funds</span></pre></div></div></div></div>
+  <div class="wrap">
+  <section><div class="sec-head"><h2><span class="gold">20+ years</span> from the money side to the model side</h2><span class="label">same job each time: move money safely, then prove it</span></div>${PATHHTML}</section>
+  <section><div class="sec-head"><h2>How I work</h2><span class="label">three habits</span></div>
+   <div class="tiles">
+    <div class="tile" style="--c:var(--green)"><b>Evals before the build</b><span>Every model step gets a golden case, an edge case and a case it must refuse, written first. They are the acceptance test.</span></div>
+    <div class="tile" style="--c:var(--blue)"><b>Cheapest tier that works</b><span>Rules, then a local model, then an API call. A model only does the one step that needs judgment.</span></div>
+    <div class="tile" style="--c:var(--pink)"><b>The math is on the page</b><span>Latency by hop, tokens by call, dollars by month. Estimated before, measured after.</span></div></div></section>
+  <section><div class="sec-head"><h2>What you will find here</h2></div>
+   <div class="tiles">
+    <a class="tile" href="#flagship" style="--c:var(--gold);text-decoration:none"><b>Flagship work →</b><span>Three finished projects, each with a score, a latency and a cost.</span></a>
+    <a class="tile" href="#lab" style="--c:var(--gold);text-decoration:none"><b>The lab →</b><span>${LAB.length} experiments. Built for fun, use freely.</span></a>
+    <a class="tile" href="#writing" style="--c:var(--gold);text-decoration:none"><b>Writing →</b><span>${POSTX.length} short posts on what each build taught me.</span></a></div></section>
+  <section style="border:0"><div class="sec-head"><h2>Get in touch</h2><span class="todo">TBD — which contact links do you want public?</span></div>
+   <div class="contact"><a class="btn sec" href="https://github.com/MAKaminski">GitHub</a><span class="btn sec" style="opacity:.55">LinkedIn (link TBD)</span><span class="btn sec" style="opacity:.55">Email (address TBD)</span></div></section></div>`;
+}
 function typeTerm(){
  clearTimeout(termTimer); const el=$("#term"); if(!el||still)return;
  let n=0; const step=()=>{ if(!document.body.contains(el))return; n++; el.innerHTML=termHtml(n)+(n<TERM.length?'\n<span class="cursor"></span>':' <span class="cursor"></span>');
@@ -280,16 +401,17 @@ function fx(){
  size();draw();
 }
 function render(){
- $("#view").innerHTML=route==="lab"?lab():home();
+ $("#view").innerHTML=({lab,writing,post,about}[route]||home)();
  document.querySelectorAll("[data-route]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.route===route));
  document.querySelectorAll("[data-state]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.state===state));
- document.querySelectorAll("[data-nav]").forEach(a=>a.dataset.nav===route?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ document.querySelectorAll("[data-nav]").forEach(a=>a.dataset.nav===(route==="post"?"writing":route)?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
  fx();typeTerm();
 }
-function go(){const h=location.hash;if(h==="#flagship"){route="home";render();const s=document.getElementById("flagship");if(s)s.scrollIntoView();return}route=h==="#lab"?"lab":"home";render()}
+function go(){const h=location.hash;if(h==="#flagship"){route="home";render();const s=document.getElementById("flagship");if(s)s.scrollIntoView();return}route={"#lab":"lab","#writing":"writing","#post":"post","#about":"about"}[h]||"home";render();scrollTo(0,0)}
 addEventListener("hashchange",go);addEventListener("resize",fx);
 document.addEventListener("click",e=>{
- const t=e.target.closest("[data-route],[data-state],[data-lang]"); if(!t)return;
+ const t=e.target.closest("[data-route],[data-state],[data-lang],[data-tag]"); if(!t)return;
+ if(t.dataset.tag){tag=t.dataset.tag;render()}
  if(t.dataset.route){location.hash=t.dataset.route}
  if(t.dataset.state){state=t.dataset.state;render()}
  if(t.dataset.lang){lang=t.dataset.lang;render()}
