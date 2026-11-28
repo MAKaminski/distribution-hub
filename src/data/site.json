@@ -555,5 +555,19 @@
       "metrics": []
     }
   ],
-  "posts": []
+  "posts": [
+    {
+      "slug": "2026-11-28-lineage-no-model",
+      "title": "Built a research-lineage graph with no model on the request path",
+      "date": "2026-11-28",
+      "tags": [
+        "graphs",
+        "cost",
+        "research"
+      ],
+      "summary": "Paste an arXiv link, get the idea branches that merged into the paper. Two API calls, plain arithmetic, $0 a day.",
+      "words": 171,
+      "repo": "lineage"
+    }
+  ]
 }
