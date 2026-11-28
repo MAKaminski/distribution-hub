@@ -183,3 +183,4 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 .banner .wrap{padding-block:8px}
 .prose a{color:var(--blue)}
 @media(min-width:900px){.flag.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card .foot .links{display:flex;gap:16px;flex-wrap:wrap}

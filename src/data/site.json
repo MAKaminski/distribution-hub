@@ -11,7 +11,15 @@
       },
       {
         "c": "d",
-        "t": "4 repos · numbers as each README states them"
+        "t": "3 repos · numbers as each README states them"
+      },
+      {
+        "c": "g",
+        "t": "lineage      0 model calls on the request path"
+      },
+      {
+        "c": "",
+        "t": "lineage      2 API calls per new paper · $0/day"
       },
       {
         "c": "",
@@ -30,14 +38,6 @@
         "t": "alpha-kite   prod install 1.2 GB → 47 MB"
       },
       {
-        "c": "g",
-        "t": "cadence      88.9% projected margin after model cost"
-      },
-      {
-        "c": "",
-        "t": "lineage      0 model calls on the request path"
-      },
-      {
         "c": "y",
         "t": "✓ every number links back to its repo"
       }
@@ -51,49 +51,26 @@
   "flagship": [
     {
       "name": "lineage",
-      "title": "Paper lineage",
+      "title": "lineage",
       "description": "git log --graph for research papers — paste an arXiv link, see the idea branches that merged into it",
       "language": "TypeScript",
       "pushed_at": "2026-11-28",
       "stars": 0,
       "fork": false,
       "html_url": "https://github.com/MAKaminski/lineage",
+      "live": "https://lineage-graph.vercel.app",
       "metrics": [
         {
           "label": "model calls / request",
           "value": "0"
         },
         {
-          "label": "seed graphs",
-          "value": "5"
+          "label": "API calls / paper",
+          "value": "2"
         },
         {
           "label": "expected cost",
           "value": "$0/day"
-        }
-      ]
-    },
-    {
-      "name": "cadence",
-      "title": "Cadence",
-      "description": "LinkedIn posts in your own voice, from two minutes a week. Open-source: Claude-written drafts checked against your own facts, published via LinkedIn's official API. Next.js + Postgres.",
-      "language": "TypeScript",
-      "pushed_at": "2026-11-17",
-      "stars": 0,
-      "fork": false,
-      "html_url": "https://github.com/MAKaminski/cadence",
-      "metrics": [
-        {
-          "label": "projected margin",
-          "value": "88.9%"
-        },
-        {
-          "label": "model cap / user",
-          "value": "$5/mo"
-        },
-        {
-          "label": "API limit",
-          "value": "60/min"
         }
       ]
     },
@@ -106,6 +83,7 @@
       "stars": 0,
       "fork": false,
       "html_url": "https://github.com/MAKaminski/alpha-kite-max",
+      "live": "",
       "metrics": [
         {
           "label": "tests (~1 s)",
@@ -130,6 +108,7 @@
       "stars": 0,
       "fork": false,
       "html_url": "https://github.com/MAKaminski/Reclaimed",
+      "live": "",
       "metrics": [
         {
           "label": "tests",
@@ -148,17 +127,6 @@
   ],
   "lab": [
     {
-      "name": "movie_scene_battle_analyzer",
-      "title": "movie_scene_battle_analyzer",
-      "description": "Crawls Movie Scene Battles blog posts, normalizes them into structured records, and computes ranking-ready site statistics",
-      "language": "HTML",
-      "pushed_at": "2026-11-28",
-      "stars": 0,
-      "fork": false,
-      "html_url": "https://github.com/MAKaminski/movie_scene_battle_analyzer",
-      "metrics": []
-    },
-    {
       "name": "Top-Github-Users",
       "title": "Top-Github-Users",
       "description": "Commitgraph — worldwide, country, and city leaderboards for the most active GitHub developers, with contribution heatmaps and rank movement",
@@ -167,17 +135,7 @@
       "stars": 0,
       "fork": false,
       "html_url": "https://github.com/MAKaminski/Top-Github-Users",
-      "metrics": []
-    },
-    {
-      "name": "kaminski-portfolio",
-      "title": "kaminski-portfolio",
-      "description": "Personal portfolio starter: React frontend, Python backend, Neon/Prisma/pgvector for projects & AI chatbot messaging.",
-      "language": "HTML",
-      "pushed_at": "2026-11-25",
-      "stars": 0,
-      "fork": false,
-      "html_url": "https://github.com/MAKaminski/kaminski-portfolio",
+      "live": "",
       "metrics": []
     },
     {
@@ -189,17 +147,7 @@
       "stars": 0,
       "fork": false,
       "html_url": "https://github.com/MAKaminski/genome-of-games",
-      "metrics": []
-    },
-    {
-      "name": "svelte-accounting-agent",
-      "title": "svelte-accounting-agent",
-      "description": "",
-      "language": "TypeScript",
-      "pushed_at": "2026-11-22",
-      "stars": 0,
-      "fork": false,
-      "html_url": "https://github.com/MAKaminski/svelte-accounting-agent",
+      "live": "",
       "metrics": []
     },
     {
@@ -211,6 +159,7 @@
       "stars": 0,
       "fork": false,
       "html_url": "https://github.com/MAKaminski/launch-template",
+      "live": "",
       "metrics": []
     },
     {
@@ -222,28 +171,7 @@
       "stars": 0,
       "fork": false,
       "html_url": "https://github.com/MAKaminski/goodwill-mcp",
-      "metrics": []
-    },
-    {
-      "name": "OurAI",
-      "title": "OurAI",
-      "description": "Multi-Player AI",
-      "language": "TypeScript",
-      "pushed_at": "2026-11-05",
-      "stars": 0,
-      "fork": false,
-      "html_url": "https://github.com/MAKaminski/OurAI",
-      "metrics": []
-    },
-    {
-      "name": "elarater",
-      "title": "elarater",
-      "description": "Rate the elevator you're standing in. Get back an official-looking inspection certificate.",
-      "language": "TypeScript",
-      "pushed_at": "2026-10-17",
-      "stars": 0,
-      "fork": false,
-      "html_url": "https://github.com/MAKaminski/elarater",
+      "live": "",
       "metrics": []
     },
     {
@@ -255,193 +183,7 @@
       "stars": 0,
       "fork": false,
       "html_url": "https://github.com/MAKaminski/VoiceFlows",
-      "metrics": []
-    },
-    {
-      "name": "alpha-gen-trading",
-      "title": "alpha-gen-trading",
-      "description": "Real-time trading automation system with VWAP/MA9 crossover strategy for 0DTE QQQ options",
-      "language": "Python",
-      "pushed_at": "2026-10-13",
-      "stars": 1,
-      "fork": false,
-      "html_url": "https://github.com/MAKaminski/alpha-gen-trading",
-      "metrics": []
-    },
-    {
-      "name": "depot-mcp",
-      "title": "depot-mcp",
-      "description": "Model Context Protocol server exposing Home Depot (HD) investment research and market-intelligence tools to an LLM client",
-      "language": "TypeScript",
-      "pushed_at": "2026-09-30",
-      "stars": 0,
-      "fork": false,
-      "html_url": "https://github.com/MAKaminski/depot-mcp",
-      "metrics": []
-    },
-    {
-      "name": "sprunki-vs-monster",
-      "title": "sprunki-vs-monster",
-      "description": "Single-file browser arcade game — canvas, vanilla JS, and WebAudio with no dependencies, build step, or external assets",
-      "language": "HTML",
-      "pushed_at": "2026-09-24",
-      "stars": 0,
-      "fork": false,
-      "html_url": "https://github.com/MAKaminski/sprunki-vs-monster",
-      "metrics": []
-    },
-    {
-      "name": "VendorLink",
-      "title": "VendorLink",
-      "description": "A tool to connect service providers to property managers - Pre-vetted CRM + 1-Click Sign-Up.",
-      "language": "TypeScript",
-      "pushed_at": "2026-09-23",
-      "stars": 0,
-      "fork": false,
-      "html_url": "https://github.com/MAKaminski/VendorLink",
-      "metrics": []
-    },
-    {
-      "name": "YardLine",
-      "title": "YardLine",
-      "description": "Next.js and Supabase pipeline tracker for yard outreach — stage-based CRM from first contact through live feed",
-      "language": "TypeScript",
-      "pushed_at": "2026-09-23",
-      "stars": 0,
-      "fork": false,
-      "html_url": "https://github.com/MAKaminski/YardLine",
-      "metrics": []
-    },
-    {
-      "name": "Ac",
-      "title": "Ac",
-      "description": "",
-      "language": "Shell",
-      "pushed_at": "2026-08-13",
-      "stars": 0,
-      "fork": false,
-      "html_url": "https://github.com/MAKaminski/Ac",
-      "metrics": []
-    },
-    {
-      "name": "Kdb",
-      "title": "Kdb",
-      "description": "",
-      "language": "",
-      "pushed_at": "2026-08-12",
-      "stars": 0,
-      "fork": false,
-      "html_url": "https://github.com/MAKaminski/Kdb",
-      "metrics": []
-    },
-    {
-      "name": "alpha-kite",
-      "title": "alpha-kite",
-      "description": "First-generation alpha-kite build — Vite/React frontend on Supabase; superseded by alpha-kite-max",
-      "language": "JavaScript",
-      "pushed_at": "2026-08-11",
-      "stars": 1,
-      "fork": false,
-      "html_url": "https://github.com/MAKaminski/alpha-kite",
-      "metrics": []
-    },
-    {
-      "name": "fintech-pulse",
-      "title": "fintech-pulse",
-      "description": "FintechPulse LinkedIn agent — scheduled content generation, profile configuration, and posting workflows",
-      "language": "JavaScript",
-      "pushed_at": "2026-08-10",
-      "stars": 0,
-      "fork": false,
-      "html_url": "https://github.com/MAKaminski/fintech-pulse",
-      "metrics": []
-    },
-    {
-      "name": "k-alpha",
-      "title": "k-alpha",
-      "description": "Trading Application",
-      "language": "TypeScript",
-      "pushed_at": "2026-08-10",
-      "stars": 0,
-      "fork": false,
-      "html_url": "https://github.com/MAKaminski/k-alpha",
-      "metrics": []
-    },
-    {
-      "name": "alpha-gen",
-      "title": "alpha-gen",
-      "description": "Placeholder — alpha-generation work lives in AtlasAlgo, alpha-kite-max, and kite-trade",
-      "language": "",
-      "pushed_at": "2026-08-07",
-      "stars": 0,
-      "fork": false,
-      "html_url": "https://github.com/MAKaminski/alpha-gen",
-      "metrics": []
-    },
-    {
-      "name": "buzz",
-      "title": "buzz",
-      "description": "A hive mind communication platform",
-      "language": "Rust",
-      "pushed_at": "2026-08-07",
-      "stars": 0,
-      "fork": true,
-      "html_url": "https://github.com/MAKaminski/buzz",
-      "metrics": []
-    },
-    {
-      "name": "data_analysis",
-      "title": "data_analysis",
-      "description": "Exploring data aggregation with Pandas, Scikit-learn, Polar, and Dask. This repo includes scripts, benchmarks, and insights for handling distributed test data.",
-      "language": "Python",
-      "pushed_at": "2026-08-07",
-      "stars": 0,
-      "fork": false,
-      "html_url": "https://github.com/MAKaminski/data_analysis",
-      "metrics": []
-    },
-    {
-      "name": "novatorem",
-      "title": "novatorem",
-      "description": "Dynamic realtime profile ReadMe linked with spotify",
-      "language": "Jinja",
-      "pushed_at": "2026-08-07",
-      "stars": 0,
-      "fork": true,
-      "html_url": "https://github.com/MAKaminski/novatorem",
-      "metrics": []
-    },
-    {
-      "name": "SysMemory",
-      "title": "SysMemory",
-      "description": "A VS Code extension that displays memory and cpu usage both in units and %. Also identifies # of cores and threads available on the machine based on default math (not sys specific, accuracy low).",
-      "language": "JavaScript",
-      "pushed_at": "2026-08-07",
-      "stars": 1,
-      "fork": false,
-      "html_url": "https://github.com/MAKaminski/SysMemory",
-      "metrics": []
-    },
-    {
-      "name": "YieldFlow",
-      "title": "YieldFlow",
-      "description": "Generating yield - from personal private credit flow",
-      "language": "",
-      "pushed_at": "2026-08-07",
-      "stars": 0,
-      "fork": false,
-      "html_url": "https://github.com/MAKaminski/YieldFlow",
-      "metrics": []
-    },
-    {
-      "name": "idealista-android-challenge",
-      "title": "idealista-android-challenge",
-      "description": "Android code challenge",
-      "language": "Kotlin",
-      "pushed_at": "2026-07-28",
-      "stars": 0,
-      "fork": true,
-      "html_url": "https://github.com/MAKaminski/idealista-android-challenge",
+      "live": "",
       "metrics": []
     },
     {
@@ -453,6 +195,7 @@
       "stars": 2,
       "fork": false,
       "html_url": "https://github.com/MAKaminski/MacMonitor",
+      "live": "",
       "metrics": []
     },
     {
@@ -464,6 +207,7 @@
       "stars": 0,
       "fork": false,
       "html_url": "https://github.com/MAKaminski/DesktopLens",
+      "live": "",
       "metrics": []
     },
     {
@@ -475,6 +219,7 @@
       "stars": 1,
       "fork": false,
       "html_url": "https://github.com/MAKaminski/Touch-Up-D",
+      "live": "",
       "metrics": []
     },
     {
@@ -486,17 +231,7 @@
       "stars": 0,
       "fork": false,
       "html_url": "https://github.com/MAKaminski/harness-engineering-alpha-kite",
-      "metrics": []
-    },
-    {
-      "name": "kite-trade",
-      "title": "kite-trade",
-      "description": "Kite Trade - A quantitative trading system with real-time monitoring and signal generation",
-      "language": "Python",
-      "pushed_at": "2025-08-20",
-      "stars": 0,
-      "fork": false,
-      "html_url": "https://github.com/MAKaminski/kite-trade",
+      "live": "",
       "metrics": []
     },
     {
@@ -508,6 +243,7 @@
       "stars": 0,
       "fork": false,
       "html_url": "https://github.com/MAKaminski/real-estate-investment-analysis",
+      "live": "",
       "metrics": []
     },
     {
@@ -519,6 +255,7 @@
       "stars": 0,
       "fork": false,
       "html_url": "https://github.com/MAKaminski/SFR4",
+      "live": "",
       "metrics": []
     },
     {
@@ -530,6 +267,7 @@
       "stars": 0,
       "fork": false,
       "html_url": "https://github.com/MAKaminski/DevAtlas",
+      "live": "",
       "metrics": []
     },
     {
@@ -541,17 +279,7 @@
       "stars": 0,
       "fork": false,
       "html_url": "https://github.com/MAKaminski/AtlasAlgo",
-      "metrics": []
-    },
-    {
-      "name": "IconGenerator",
-      "title": "IconGenerator",
-      "description": "Generate Icons using Unsplash",
-      "language": "Python",
-      "pushed_at": "2024-07-01",
-      "stars": 0,
-      "fork": false,
-      "html_url": "https://github.com/MAKaminski/IconGenerator",
+      "live": "",
       "metrics": []
     }
   ],

@@ -20,11 +20,18 @@ test("private tier and private-on-GitHub repos are absent from site data", () =>
   assert.equal(data.flagship.length, 1);
 });
 
+test("a row with listed: false never reaches site data, even as a flagship", () => {
+  const data = buildSite(ROOT, inv, [{ ...t("ieee-cis-fraud", "flagship"), listed: false }, t("sankey-cli", "lab"), { ...t("dotfiles", "lab"), listed: false }]);
+  const names = JSON.stringify(data);
+  assert.ok(!names.includes("ieee-cis-fraud") && !names.includes("dotfiles"));
+  assert.equal(data.lab.length, 1);
+});
+
 test("committed tiers.yaml holds no private row and the committed site data matches it", () => {
   const raw = readFileSync(join(ROOT, "tiers.yaml"), "utf8");
   assert.ok(!/tier:\s*private/.test(raw));
   const site = JSON.parse(readFileSync(join(ROOT, "src", "data", "site.json"), "utf8")) as { flagship: { name: string }[]; lab: { name: string }[] };
-  const pub = readTiers(ROOT).rows.filter((r) => r.tier !== "private").map((r) => r.repo).sort();
+  const pub = readTiers(ROOT).rows.filter((r) => r.tier !== "private" && r.listed !== false).map((r) => r.repo).sort();
   assert.deepEqual([...site.flagship, ...site.lab].map((c) => c.name).sort(), pub);
 });
 

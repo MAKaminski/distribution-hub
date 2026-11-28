@@ -8,7 +8,7 @@ import { UserError, readYamlIfExists } from "./io.ts";
 export const TIERS = ["flagship", "lab", "private"] as const;
 export type Tier = (typeof TIERS)[number];
 export type DecidedBy = "human" | "model" | "rule";
-export type TierRow = { repo: string; tier: Tier; reason: string; pinned: boolean; decided_by: DecidedBy; decided_at: string };
+export type TierRow = { repo: string; tier: Tier; reason: string; pinned: boolean; decided_by: DecidedBy; decided_at: string; listed?: boolean };
 
 type TiersFile = { fixture?: boolean; repos: TierRow[] };
 
@@ -23,6 +23,7 @@ export function validateRow(r: TierRow): void {
   if (typeof r.reason !== "string" || wordCount(r.reason) > 20) bad("reason must be 20 words or fewer");
   if (typeof r.pinned !== "boolean") bad("pinned must be true or false");
   if (!["human", "model", "rule"].includes(r.decided_by)) bad("decided_by must be human, model or rule");
+  if (r.listed !== undefined && typeof r.listed !== "boolean") bad("listed must be true or false when set");
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(r.decided_at))) bad("decided_at must be an absolute date, YYYY-MM-DD");
 }
 

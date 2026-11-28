@@ -1,14 +1,12 @@
-# Display titles and metric strips for flagship cards, keyed by repo name.
+# Display titles, live links and metric strips for flagship cards, keyed by repo name.
 # Every figure is quoted from that repo's own README as read on 2026-11-28.
 lineage:
-  title: Paper lineage
-  metrics: [{ label: model calls / request, value: "0" }, { label: seed graphs, value: "5" }, { label: expected cost, value: "$0/day" }]
+  title: lineage
+  live: "https://lineage-graph.vercel.app"
+  metrics: [{ label: model calls / request, value: "0" }, { label: API calls / paper, value: "2" }, { label: expected cost, value: "$0/day" }]
 Reclaimed:
   title: Reclaimed
   metrics: [{ label: tests, value: "366" }, { label: 1 GB ingest, value: "13 s" }, { label: CI compliance gates, value: "9" }]
-cadence:
-  title: Cadence
-  metrics: [{ label: projected margin, value: "88.9%" }, { label: model cap / user, value: "$5/mo" }, { label: API limit, value: "60/min" }]
 alpha-kite-max:
   title: Alpha Kite
   metrics: [{ label: "tests (~1 s)", value: "170+" }, { label: prod install, value: "47 MB" }, { label: options data, value: "~$12/mo" }]

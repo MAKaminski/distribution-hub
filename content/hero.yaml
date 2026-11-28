@@ -4,11 +4,11 @@ fixture: false
 title: "flagship repos · figures from their READMEs"
 lines:
   - { c: p, t: "$ dist repos list --tier flagship" }
-  - { c: d, t: "4 repos · numbers as each README states them" }
+  - { c: d, t: "3 repos · numbers as each README states them" }
+  - { c: g, t: "lineage      0 model calls on the request path" }
+  - { c: "", t: "lineage      2 API calls per new paper · $0/day" }
   - { c: "", t: "reclaimed    366 tests · 9 CI compliance gates" }
   - { c: g, t: "reclaimed    1 GB ingested in 13 s" }
   - { c: "", t: "alpha-kite   170+ tests in ~1 s" }
   - { c: g, t: "alpha-kite   prod install 1.2 GB → 47 MB" }
-  - { c: g, t: "cadence      88.9% projected margin after model cost" }
-  - { c: "", t: "lineage      0 model calls on the request path" }
   - { c: y, t: "✓ every number links back to its repo" }

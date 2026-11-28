@@ -5,245 +5,328 @@ repos:
     pinned: false
     decided_at: 2026-11-28
     tier: lab
-    reason: No description; shown as an experiment.
-    decided_by: model
+    reason: "Not listed on the site: off-topic, superseded, fork or placeholder."
+    decided_by: human
+    listed: false
   - repo: alpha-gen
     pinned: false
     decided_at: 2026-11-28
     tier: lab
-    reason: Experiment or utility; fine to show, not work to lead with.
-    decided_by: model
+    reason: "Not listed on the site: off-topic, superseded, fork or placeholder."
+    decided_by: human
+    listed: false
   - repo: alpha-gen-trading
     pinned: false
     decided_at: 2026-11-28
     tier: lab
-    reason: Experiment or utility; fine to show, not work to lead with.
-    decided_by: model
+    reason: "Not listed on the site: off-topic, superseded, fork or placeholder."
+    decided_by: human
+    listed: false
   - repo: alpha-kite
     pinned: false
     decided_at: 2026-11-28
     tier: lab
-    reason: Experiment or utility; fine to show, not work to lead with.
-    decided_by: model
+    reason: "Not listed on the site: off-topic, superseded, fork or placeholder."
+    decided_by: human
+    listed: false
   - repo: alpha-kite-max
     pinned: true
     decided_at: 2026-11-28
     tier: flagship
     reason: Tested trading system with a deterministic feed-to-fill chain.
-    decided_by: model
+    decided_by: human
+    listed: true
   - repo: AtlasAlgo
     pinned: false
     decided_at: 2026-11-28
     tier: lab
-    reason: Experiment or utility; fine to show, not work to lead with.
-    decided_by: model
+    reason: "Kept in the lab: relevant to AI, data or finance work."
+    decided_by: human
+    listed: true
   - repo: buzz
     pinned: false
     decided_at: 2026-11-28
     tier: lab
-    reason: Fork of someone else's project.
-    decided_by: rule
+    reason: "Not listed on the site: off-topic, superseded, fork or placeholder."
+    decided_by: human
+    listed: false
   - repo: cadence
-    pinned: true
+    pinned: false
     decided_at: 2026-11-28
-    tier: flagship
-    reason: Shipped LLM product with per-user token cost and margin worked out.
-    decided_by: model
+    tier: lab
+    reason: "Owner choice: not listed on the site."
+    decided_by: human
+    listed: false
   - repo: data_analysis
     pinned: false
     decided_at: 2026-11-28
     tier: lab
-    reason: Experiment or utility; fine to show, not work to lead with.
-    decided_by: model
+    reason: "Not listed on the site: off-topic, superseded, fork or placeholder."
+    decided_by: human
+    listed: false
   - repo: depot-mcp
     pinned: false
     decided_at: 2026-11-28
     tier: lab
-    reason: Experiment or utility; fine to show, not work to lead with.
-    decided_by: model
+    reason: "Not listed on the site: off-topic, superseded, fork or placeholder."
+    decided_by: human
+    listed: false
   - repo: DesktopLens
     pinned: false
     decided_at: 2026-11-28
     tier: lab
-    reason: Experiment or utility; fine to show, not work to lead with.
-    decided_by: model
+    reason: "Kept in the lab: relevant to AI, data or finance work."
+    decided_by: human
+    listed: true
   - repo: DevAtlas
     pinned: false
     decided_at: 2026-11-28
     tier: lab
-    reason: Experiment or utility; fine to show, not work to lead with.
-    decided_by: model
+    reason: "Kept in the lab: relevant to AI, data or finance work."
+    decided_by: human
+    listed: true
   - repo: elarater
     pinned: false
     decided_at: 2026-11-28
     tier: lab
-    reason: Experiment or utility; fine to show, not work to lead with.
-    decided_by: model
+    reason: "Not listed on the site: off-topic, superseded, fork or placeholder."
+    decided_by: human
+    listed: false
   - repo: fintech-pulse
     pinned: false
     decided_at: 2026-11-28
     tier: lab
-    reason: Experiment or utility; fine to show, not work to lead with.
-    decided_by: model
+    reason: "Not listed on the site: off-topic, superseded, fork or placeholder."
+    decided_by: human
+    listed: false
   - repo: genome-of-games
     pinned: false
     decided_at: 2026-11-28
     tier: lab
-    reason: Experiment or utility; fine to show, not work to lead with.
-    decided_by: model
+    reason: "Kept in the lab: relevant to AI, data or finance work."
+    decided_by: human
+    listed: true
   - repo: goodwill-mcp
     pinned: false
     decided_at: 2026-11-28
     tier: lab
-    reason: Experiment or utility; fine to show, not work to lead with.
-    decided_by: model
+    reason: "Kept in the lab: relevant to AI, data or finance work."
+    decided_by: human
+    listed: true
   - repo: harness-engineering-alpha-kite
     pinned: false
     decided_at: 2026-11-28
     tier: lab
-    reason: Experiment or utility; fine to show, not work to lead with.
-    decided_by: model
+    reason: "Kept in the lab: relevant to AI, data or finance work."
+    decided_by: human
+    listed: true
   - repo: IconGenerator
     pinned: false
     decided_at: 2026-11-28
     tier: lab
-    reason: Experiment or utility; fine to show, not work to lead with.
-    decided_by: model
+    reason: "Not listed on the site: off-topic, superseded, fork or placeholder."
+    decided_by: human
+    listed: false
   - repo: idealista-android-challenge
     pinned: false
     decided_at: 2026-11-28
     tier: lab
-    reason: Fork of someone else's project.
-    decided_by: rule
+    reason: "Not listed on the site: off-topic, superseded, fork or placeholder."
+    decided_by: human
+    listed: false
   - repo: k-alpha
     pinned: false
     decided_at: 2026-11-28
     tier: lab
-    reason: Experiment or utility; fine to show, not work to lead with.
-    decided_by: model
+    reason: "Not listed on the site: off-topic, superseded, fork or placeholder."
+    decided_by: human
+    listed: false
   - repo: kaminski-portfolio
     pinned: false
     decided_at: 2026-11-28
     tier: lab
-    reason: Experiment or utility; fine to show, not work to lead with.
-    decided_by: model
+    reason: "Not listed on the site: off-topic, superseded, fork or placeholder."
+    decided_by: human
+    listed: false
   - repo: Kdb
     pinned: false
     decided_at: 2026-11-28
     tier: lab
-    reason: No description; shown as an experiment.
-    decided_by: model
+    reason: "Not listed on the site: off-topic, superseded, fork or placeholder."
+    decided_by: human
+    listed: false
   - repo: kite-trade
     pinned: false
     decided_at: 2026-11-28
     tier: lab
-    reason: Experiment or utility; fine to show, not work to lead with.
-    decided_by: model
+    reason: "Not listed on the site: off-topic, superseded, fork or placeholder."
+    decided_by: human
+    listed: false
   - repo: launch-template
     pinned: false
     decided_at: 2026-11-28
     tier: lab
-    reason: Experiment or utility; fine to show, not work to lead with.
-    decided_by: model
+    reason: "Kept in the lab: relevant to AI, data or finance work."
+    decided_by: human
+    listed: true
   - repo: lineage
     pinned: true
     decided_at: 2026-11-28
     tier: flagship
     reason: Finished, live tool for research lineage; no model on the request path.
-    decided_by: model
+    decided_by: human
+    listed: true
   - repo: MacMonitor
     pinned: false
     decided_at: 2026-11-28
     tier: lab
-    reason: Experiment or utility; fine to show, not work to lead with.
-    decided_by: model
+    reason: "Kept in the lab: relevant to AI, data or finance work."
+    decided_by: human
+    listed: true
   - repo: movie_scene_battle_analyzer
     pinned: false
     decided_at: 2026-11-28
     tier: lab
-    reason: Experiment or utility; fine to show, not work to lead with.
-    decided_by: model
+    reason: "Not listed on the site: off-topic, superseded, fork or placeholder."
+    decided_by: human
+    listed: false
   - repo: novatorem
     pinned: false
     decided_at: 2026-11-28
     tier: lab
-    reason: Fork of someone else's project.
-    decided_by: rule
+    reason: "Not listed on the site: off-topic, superseded, fork or placeholder."
+    decided_by: human
+    listed: false
   - repo: OurAI
     pinned: false
     decided_at: 2026-11-28
     tier: lab
-    reason: Experiment or utility; fine to show, not work to lead with.
-    decided_by: model
+    reason: "Not listed on the site: off-topic, superseded, fork or placeholder."
+    decided_by: human
+    listed: false
   - repo: real-estate-investment-analysis
     pinned: false
     decided_at: 2026-11-28
     tier: lab
-    reason: Experiment or utility; fine to show, not work to lead with.
-    decided_by: model
+    reason: "Kept in the lab: relevant to AI, data or finance work."
+    decided_by: human
+    listed: true
   - repo: Reclaimed
     pinned: true
     decided_at: 2026-11-28
     tier: flagship
     reason: Compliance rules enforced at runtime, with 366 tests and nine CI gates.
-    decided_by: model
+    decided_by: human
+    listed: true
   - repo: SFR4
     pinned: false
     decided_at: 2026-11-28
     tier: lab
-    reason: Experiment or utility; fine to show, not work to lead with.
-    decided_by: model
+    reason: "Kept in the lab: relevant to AI, data or finance work."
+    decided_by: human
+    listed: true
   - repo: sprunki-vs-monster
     pinned: false
     decided_at: 2026-11-28
     tier: lab
-    reason: Experiment or utility; fine to show, not work to lead with.
-    decided_by: model
+    reason: "Not listed on the site: off-topic, superseded, fork or placeholder."
+    decided_by: human
+    listed: false
   - repo: svelte-accounting-agent
     pinned: false
     decided_at: 2026-11-28
     tier: lab
-    reason: No description; shown as an experiment.
-    decided_by: model
+    reason: "Not listed on the site: off-topic, superseded, fork or placeholder."
+    decided_by: human
+    listed: false
   - repo: SysMemory
     pinned: false
     decided_at: 2026-11-28
     tier: lab
-    reason: Experiment or utility; fine to show, not work to lead with.
-    decided_by: model
+    reason: "Not listed on the site: off-topic, superseded, fork or placeholder."
+    decided_by: human
+    listed: false
   - repo: Top-Github-Users
     pinned: false
     decided_at: 2026-11-28
     tier: lab
-    reason: Experiment or utility; fine to show, not work to lead with.
-    decided_by: model
+    reason: "Kept in the lab: relevant to AI, data or finance work."
+    decided_by: human
+    listed: true
   - repo: Touch-Up-D
     pinned: false
     decided_at: 2026-11-28
     tier: lab
-    reason: Experiment or utility; fine to show, not work to lead with.
-    decided_by: model
+    reason: "Kept in the lab: relevant to AI, data or finance work."
+    decided_by: human
+    listed: true
   - repo: VendorLink
     pinned: false
     decided_at: 2026-11-28
     tier: lab
-    reason: Experiment or utility; fine to show, not work to lead with.
-    decided_by: model
+    reason: "Not listed on the site: off-topic, superseded, fork or placeholder."
+    decided_by: human
+    listed: false
   - repo: VoiceFlows
     pinned: false
     decided_at: 2026-11-28
     tier: lab
-    reason: Experiment or utility; fine to show, not work to lead with.
-    decided_by: model
+    reason: "Kept in the lab: relevant to AI, data or finance work."
+    decided_by: human
+    listed: true
   - repo: YardLine
     pinned: false
     decided_at: 2026-11-28
     tier: lab
-    reason: Experiment or utility; fine to show, not work to lead with.
-    decided_by: model
+    reason: "Not listed on the site: off-topic, superseded, fork or placeholder."
+    decided_by: human
+    listed: false
   - repo: YieldFlow
     pinned: false
     decided_at: 2026-11-28
     tier: lab
-    reason: Experiment or utility; fine to show, not work to lead with.
-    decided_by: model
+    reason: "Not listed on the site: off-topic, superseded, fork or placeholder."
+    decided_by: human
+    listed: false
+  - repo: AutoHotKey_Go
+    pinned: false
+    decided_at: 2026-11-28
+    tier: lab
+    reason: "Not listed on the site: off-topic, superseded, fork or placeholder."
+    decided_by: human
+    listed: false
+  - repo: CrossLake
+    pinned: false
+    decided_at: 2026-11-28
+    tier: lab
+    reason: "Not listed on the site: off-topic, superseded, fork or placeholder."
+    decided_by: human
+    listed: false
+  - repo: LV
+    pinned: false
+    decided_at: 2026-11-28
+    tier: lab
+    reason: "Not listed on the site: off-topic, superseded, fork or placeholder."
+    decided_by: human
+    listed: false
+  - repo: rentEngine
+    pinned: false
+    decided_at: 2026-11-28
+    tier: lab
+    reason: "Not listed on the site: off-topic, superseded, fork or placeholder."
+    decided_by: human
+    listed: false
+  - repo: southern-precision-partners
+    pinned: false
+    decided_at: 2026-11-28
+    tier: lab
+    reason: "Not listed on the site: off-topic, superseded, fork or placeholder."
+    decided_by: human
+    listed: false
+  - repo: tm-voice
+    pinned: false
+    decided_at: 2026-11-28
+    tier: lab
+    reason: "Not listed on the site: off-topic, superseded, fork or placeholder."
+    decided_by: human
+    listed: false

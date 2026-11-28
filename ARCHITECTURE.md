@@ -104,12 +104,14 @@ erDiagram
     enum tier "flagship, lab, private"
     string reason "20 words max"
     bool pinned
+    bool listed "optional, default true"
     enum decided_by "human, model, rule"
     date decided_at
   }
   FLAGSHIP_EXTRA {
     string repo PK,FK
     string title
+    string live "optional URL"
     list metrics "label, value"
   }
   POST {

@@ -42,7 +42,7 @@ const path = [
               <h3>{f.title}</h3>
               <p>{f.description}</p>
               {f.metrics.length > 0 && <div class="metrics">{f.metrics.map((m) => <div><span class="label">{m.label}</span><b>{m.value}</b></div>)}</div>}
-              <div class="foot mono"><span>{f.name}</span><a href={f.html_url}>Read the code →</a></div>
+              <div class="foot mono"><span>{f.name}</span><span class="links">{f.live && <a href={f.live}>Try it live →</a>}<a href={f.html_url}>Read the code →</a></span></div>
             </article>))}</div>}
     </section>
     <section>
