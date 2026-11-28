@@ -1,15 +1,14 @@
 # The terminal in the home page hero. Each line: c = colour class (p prompt, d dim, g green, y gold, "" plain), t = text.
-# FIXTURE VALUES: these numbers are placeholders. Replace them with a real run and set fixture: false;
-# a production build is refused while fixture is true.
-fixture: true
-title: "eval run · sample"
+# Every figure is quoted from the named repo's own README as read on 2026-11-28.
+fixture: false
+title: "flagship repos · figures from their READMEs"
 lines:
-  - { c: p, t: "$ eval run collections-agent --suite regulated" }
-  - { c: d, t: "loading 86 cases · public data only" }
-  - { c: "", t: "golden        48 / 50" }
-  - { c: "", t: "edge          22 / 24" }
-  - { c: "", t: "must-refuse   12 / 12" }
-  - { c: g, t: "pass rate     96%" }
-  - { c: g, t: "TTFT p95      410 ms" }
-  - { c: g, t: "cost          $0.004 per case" }
-  - { c: y, t: "✓ shipped with the math attached" }
+  - { c: p, t: "$ dist repos list --tier flagship" }
+  - { c: d, t: "4 repos · numbers as each README states them" }
+  - { c: "", t: "reclaimed    366 tests · 9 CI compliance gates" }
+  - { c: g, t: "reclaimed    1 GB ingested in 13 s" }
+  - { c: "", t: "alpha-kite   170+ tests in ~1 s" }
+  - { c: g, t: "alpha-kite   prod install 1.2 GB → 47 MB" }
+  - { c: g, t: "cadence      88.9% projected margin after model cost" }
+  - { c: "", t: "lineage      0 model calls on the request path" }
+  - { c: y, t: "✓ every number links back to its repo" }

@@ -1,11 +1,14 @@
-# Optional display titles and metric strips for flagship cards, keyed by repo name.
-# FIXTURE VALUES: every number below is a placeholder. Real figures arrive with rungs E3 to E5.
-ieee-cis-fraud:
-  title: Fraud scoring on IEEE-CIS
-  metrics: [{ label: AUC, value: "0.94" }, { label: p95, value: "38 ms" }, { label: "$/1K scores", value: "$0.02" }]
-credit-agent-evals:
-  title: Evals for credit and collections agents
-  metrics: [{ label: pass rate, value: "96%" }, { label: TTFT p95, value: "410 ms" }, { label: "$/case", value: "$0.004" }]
-paper-lineage:
+# Display titles and metric strips for flagship cards, keyed by repo name.
+# Every figure is quoted from that repo's own README as read on 2026-11-28.
+lineage:
   title: Paper lineage
-  metrics: [{ label: papers, value: "1,240" }, { label: query p95, value: "85 ms" }, { label: run cost, value: "$0" }]
+  metrics: [{ label: model calls / request, value: "0" }, { label: seed graphs, value: "5" }, { label: expected cost, value: "$0/day" }]
+Reclaimed:
+  title: Reclaimed
+  metrics: [{ label: tests, value: "366" }, { label: 1 GB ingest, value: "13 s" }, { label: CI compliance gates, value: "9" }]
+cadence:
+  title: Cadence
+  metrics: [{ label: projected margin, value: "88.9%" }, { label: model cap / user, value: "$5/mo" }, { label: API limit, value: "60/min" }]
+alpha-kite-max:
+  title: Alpha Kite
+  metrics: [{ label: "tests (~1 s)", value: "170+" }, { label: prod install, value: "47 MB" }, { label: options data, value: "~$12/mo" }]

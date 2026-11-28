@@ -5,8 +5,9 @@ Product and engineering leader who ships LLM agents inside regulated lending ope
 
 **Flagship work**
 
-- [credit-agent-evals](https://github.com/example-owner/credit-agent-evals): Golden, edge and must-refuse cases for LLM agents that work underwriting and collections queues. Public data only.
-- [ieee-cis-fraud](https://github.com/example-owner/ieee-cis-fraud): Gradient-boosted fraud model on the public IEEE-CIS set, with the latency and dollar math beside the score.
-- [paper-lineage](https://github.com/example-owner/paper-lineage): Traces which papers a result stands on and draws the citation path as a graph you can walk.
+- [alpha-kite-max](https://github.com/MAKaminski/alpha-kite-max): Long-volatility QQQ strategy — buys optionality when the 9-period SMA of 1-minute closes crosses session VWAP. Paper-trading-first, IBKR
+- [cadence](https://github.com/MAKaminski/cadence): LinkedIn posts in your own voice, from two minutes a week. Open-source: Claude-written drafts checked against your own facts, published via LinkedIn's official API. Next.js + Postgres.
+- [lineage](https://github.com/MAKaminski/lineage): git log --graph for research papers — paste an arXiv link, see the idea branches that merged into it
+- [Reclaimed](https://github.com/MAKaminski/Reclaimed): Georgia unclaimed property recovery for a registered Claimant's Designated Representative. The compliance layer is the product.
 
 Experiments live in the lab. They are built for fun; use them freely.
